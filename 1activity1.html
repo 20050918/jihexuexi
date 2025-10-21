@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>一年级几何探险 - 图形识别</title>
+    <style>
+        /* 全局样式 */
+        body {
+            font-family: 'Arial Rounded MT Bold', 'Microsoft YaHei', sans-serif;
+            background-color: #f5f9ff;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+        }
+
+        .grade-btn {
+            margin: 5px;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 20px;
+            background-color: #4a6baf;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .grade-btn:hover {
+            background-color: #3a56a0;
+        }
+
+        .content-area {
+            padding: 180px 20px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #6a11cb;
+            color: white;
+            border-radius: 20px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background-color: #2575fc;
+        }
+
+        .back-btn-container {
+                width: 100%;
+                text-align: center;
+                margin-top: 30px;
+                gap: 10px;
+                display: flex;
+                justify-content: center;
+        }
+
+        /* 活动1特定样式 */
+        .activity-title {
+            text-align: center;
+            color: #2575fc;
+            margin-bottom: 30px;
+            font-size: 32px;
+        }
+
+        .activity-description {
+            text-align: center;
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .shape-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .shape-card {
+            background-color: #f9f9f9;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 3px solid transparent;
+        }
+
+        .shape-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .shape-card.active {
+            border-color: #6a11cb;
+            background-color: #e6e6ff;
+        }
+
+        .shape-img {
+            width: 150px;
+            height: 150px;
+            object-fit: contain;
+            margin-bottom: 15px;
+            background-color: #e0e7ff;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: #4a6baf;
+        }
+
+        .shape-name {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .shape-description {
+            font-size: 16px;
+            color: #666;
+            min-height: 60px;
+        }
+
+        .shape-detail {
+            display: none;
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f0f7ff;
+            border-radius: 10px;
+            animation: fadeIn 0.5s;
+        }
+
+        .shape-detail.active {
+            display: block;
+        }
+
+        .shape-detail-title {
+            font-size: 22px;
+            color: #2575fc;
+            margin-bottom: 15px;
+        }
+
+        .shape-examples {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .example-item {
+            background-color: white;
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 120px;
+        }
+
+        .example-img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            margin-bottom: 5px;
+            background-color: #e0e7ff;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            color: #4a6baf;
+        }
+
+        .example-name {
+            font-size: 14px;
+            color: #555;
+        }
+
+        .quiz-container {
+            margin-top: 40px;
+            padding: 20px;
+            background-color: #e8f5e9;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .quiz-container.active {
+            display: block;
+        }
+
+        .quiz-question {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #2e7d32;
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .quiz-option {
+            padding: 15px;
+            background-color: white;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .quiz-option:hover {
+            border-color: #6a11cb;
+        }
+
+        .quiz-option.selected {
+            background-color: #d1c4e9;
+            border-color: #6a11cb;
+        }
+
+        .quiz-option.correct {
+            background-color: #c8e6c9;
+            border-color: #2e7d32;
+        }
+
+        .quiz-option.incorrect {
+            background-color: #ffcdd2;
+            border-color: #c62828;
+        }
+
+        .quiz-feedback {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .quiz-feedback.correct {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            display: block;
+        }
+
+        .quiz-feedback.incorrect {
+            background-color: #ffebee;
+            color: #c62828;
+            display: block;
+        }
+
+        .quiz-next {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #6a11cb;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            display: none;
+        }
+
+        .quiz-next.active {
+            display: inline-block;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 10px;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #6a11cb, #2575fc);
+            border-radius: 5px;
+            width: 0%;
+            transition: width 0.5s;
+        }
+
+        .completion-message {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #e8f5e9;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .completion-message.active {
+            display: block;
+            animation: bounce 0.5s;
+        }
+
+        .star-rating {
+            font-size: 40px;
+            color: #ffc107;
+            margin: 15px 0;
+        }
+
+        .score-display {
+            font-size: 24px;
+            margin: 15px 0;
+            color: #2e7d32;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes bounce {
+
+            0%,
+            20%,
+            50%,
+            80%,
+            100% {
+                transform: translateY(0);
+            }
+
+            40% {
+                transform: translateY(-20px);
+            }
+
+            60% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .content-area {
+                padding-top: 160px;
+            }
+
+            .grade-selector {
+                top: 80px;
+            }
+
+            .shape-container {
+                grid-template-columns: 1fr 1fr;
+                gap: 15px;
+            }
+
+            .shape-img {
+                width: 100px;
+                height: 100px;
+                font-size: 40px;
+            }
+
+            .quiz-options {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .shape-container {
+                grid-template-columns: 1fr;
+            }
+
+            .activity-title {
+                font-size: 28px;
+            }
+
+            .activity-description {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>一年级几何探险</h1>
+        <p>认识基本平面图形</p>
+    </header>
+
+    <div class="content-area">
+        <h1 class="activity-title">图形识别</h1>
+        <p class="activity-description">
+            点击下面的图形卡片，学习每种图形的名称和特征。认识所有图形后，可以参加小测验检验你的学习成果！
+        </p>
+
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div class="shape-container">
+            <!-- 圆形 -->
+            <div class="shape-card" data-shape="circle">
+                <div class="shape-img">●</div>
+                <div class="shape-name">圆形</div>
+                <div class="shape-description">点击了解更多</div>
+            </div>
+
+            <!-- 正方形 -->
+            <div class="shape-card" data-shape="square">
+                <div class="shape-img">■</div>
+                <div class="shape-name">正方形</div>
+                <div class="shape-description">点击了解更多</div>
+            </div>
+
+            <!-- 长方形 -->
+            <div class="shape-card" data-shape="rectangle">
+                <div class="shape-img">▭</div>
+                <div class="shape-name">长方形</div>
+                <div class="shape-description">点击了解更多</div>
+            </div>
+
+            <!-- 三角形 -->
+            <div class="shape-card" data-shape="triangle">
+                <div class="shape-img">▲</div>
+                <div class="shape-name">三角形</div>
+                <div class="shape-description">点击了解更多</div>
+            </div>
+
+            <!-- 平行四边形 -->
+            <div class="shape-card" data-shape="parallelogram">
+                <div class="shape-img">▱</div>
+                <div class="shape-name">平行四边形</div>
+                <div class="shape-description">点击了解更多</div>
+            </div>
+        </div>
+
+        <!-- 圆形详情 -->
+        <div class="shape-detail" data-detail="circle">
+            <h3 class="shape-detail-title">圆形</h3>
+            <p>圆形是由一条曲线围成的图形，这条曲线上每一点到中心的距离都相等。</p>
+            <p><strong>特征：</strong></p>
+            <ul>
+                <li>没有角</li>
+                <li>边缘是光滑的曲线</li>
+                <li>可以滚动</li>
+            </ul>
+
+            <p><strong>生活中的圆形：</strong></p>
+            <div class="shape-examples">
+                <div class="example-item">
+                    <div class="example-img">⏰</div>
+                    <div class="example-name">钟表</div>
+                </div>
+                <div class="example-item">
+                    <div class="example-img">⚽</div>
+                    <div class="example-name">球</div>
+                </div>
+                <div class="example-item">
+                    <div class="example-img">🪙</div>
+                    <div class="example-name">硬币</div>
+                </div>
+                <div class="example-item">
+                    <div class="example-img">🚗</div>
+                    <div class="example-name">车轮</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 正方形详情 -->
+        <div class="shape-detail" data-detail="square">
+            <h3 class="shape-detail-title">正方形</h3>
+            <p>正方形是四条边长度相等，四个角都是直角的四边形。</p>
+            <p><strong>特征：</strong></p>
+            <ul>
+                <li>四条边长度相等</li>
+                <li>四个角都是直角（90度）</li>
+                <li>对边平行</li>
+            </ul>
+        </div>
+
+        <!-- 长方形详情 -->
+        <div class="shape-detail" data-detail="rectangle">
+            <h3 class="shape-detail-title">长方形</h3>
+            <p>长方形是对边长度相等，四个角都是直角的四边形。</p>
+            <p><strong>特征：</strong></p>
+            <ul>
+                <li>对边长度相等</li>
+                <li>四个角都是直角（90度）</li>
+                <li>对边平行</li>
+            </ul>
+
+            <p><strong>生活中的长方形：</strong></p>
+            <p>门、书、手机、桌子</p>
+        </div>
+
+        <!-- 三角形详情 -->
+        <div class="shape-detail" data-detail="triangle">
+            <h3 class="shape-detail-title">三角形</h3>
+            <p>三角形是由三条线段首尾相连组成的图形，有三个角和三条边。</p>
+            <p><strong>特征：</strong></p>
+            <ul>
+                <li>有三条边和三个角</li>
+                <li>三个角的和总是180度</li>
+                <li>根据边长和角度可以分为不同类型</li>
+            </ul>
+        </div>
+
+        <!-- 平行四边形详情 -->
+        <div class="shape-detail" data-detail="parallelogram">
+            <h3 class="shape-detail-title">平行四边形</h3>
+            <p>平行四边形是两组对边分别平行且长度相等的四边形。</p>
+            <p><strong>特征：</strong></p>
+            <ul>
+                <li>两组对边平行</li>
+                <li>对边长度相等</li>
+                <li>对角相等</li>
+            </ul>
+        </div>
+
+        <!-- 测验区域 -->
+        <div class="quiz-container" id="quizContainer">
+            <h3 style="color: #6a11cb; text-align: center; margin-bottom: 20px;">小测验</h3>
+            <div class="quiz-question" id="quizQuestion">问题加载中...</div>
+            <div class="quiz-options" id="quizOptions">
+                <!-- 选项将通过JavaScript动态生成 -->
+            </div>
+            <div class="quiz-feedback" id="quizFeedback"></div>
+            <button class="quiz-next" id="quizNext">下一题</button>
+        </div>
+
+        <!-- 完成消息 -->
+        <div class="completion-message" id="completionMessage">
+            <h3>太棒了！</h3>
+            <p>你已经完成了所有图形的学习和测验！</p>
+            <div class="score-display" id="scoreDisplay"></div>
+            <div class="star-rating" id="starRating"></div>
+            <p id="completionMessageText">现在你对这些基本图形有了很好的认识！</p>
+            <button id="restartQuiz"
+                style="padding: 10px 20px; background-color: #6a11cb; color: white; border: none; border-radius: 20px; cursor: pointer; margin-top: 15px;">再学一次</button>
+        </div>
+
+        <div class="back-btn-container">
+            <a href="grade1.html" class="back-btn">返回一年级主页</a>
+            <a href="index.html" class="back-btn">返回首页</a>
+        </div>
+    </div>
+
+    <script>
+        // 获取元素
+        const shapeCards = document.querySelectorAll('.shape-card');
+        const shapeDetails = document.querySelectorAll('.shape-detail');
+        const quizContainer = document.getElementById('quizContainer');
+        const quizQuestion = document.getElementById('quizQuestion');
+        const quizOptions = document.getElementById('quizOptions');
+        const quizFeedback = document.getElementById('quizFeedback');
+        const quizNext = document.getElementById('quizNext');
+        const completionMessage = document.getElementById('completionMessage');
+        const scoreDisplay = document.getElementById('scoreDisplay');
+        const starRating = document.getElementById('starRating');
+        const completionMessageText = document.getElementById('completionMessageText');
+        const restartQuiz = document.getElementById('restartQuiz');
+        const progressBar = document.getElementById('progressBar');
+
+        // 形状数据
+        const shapesData = {
+            circle: {
+                name: "圆形",
+                description: "圆形是由一条曲线围成的图形，这条曲线上每一点到中心的距离都相等。",
+                features: ["没有角", "边缘是光滑的曲线", "可以滚动"],
+                examples: ["钟表", "球", "硬币", "车轮"]
+            },
+            square: {
+                name: "正方形",
+                description: "正方形是四条边长度相等，四个角都是直角的四边形。",
+                features: ["四条边长度相等", "四个角都是直角（90度）", "对边平行"],
+                examples: ["棋盘", "窗户", "便利贴", "魔方"]
+            },
+            rectangle: {
+                name: "长方形",
+                description: "长方形是对边长度相等，四个角都是直角的四边形。",
+                features: ["对边长度相等", "四个角都是直角（90度）", "对边平行"],
+                examples: ["门", "书", "手机", "桌子"]
+            },
+            triangle: {
+                name: "三角形",
+                description: "三角形是由三条线段首尾相连组成的图形，有三个角和三条边。",
+                features: ["有三条边和三个角", "三个角的和总是180度", "根据边长和角度可以分为不同类型"],
+                examples: ["披萨", "三明治", "路标", "屋顶"]
+            },
+            parallelogram: {
+                name: "平行四边形",
+                description: "平行四边形是两组对边分别平行且长度相等的四边形。",
+                features: ["两组对边平行", "对边长度相等", "对角相等"],
+                examples: ["橡皮", "钻石", "地砖", "人行道"]
+            }
+        };
+
+        // 测验问题
+        const quizQuestions = [
+            {
+                question: "哪个图形可以滚动？",
+                options: ["正方形", "圆形", "三角形", "长方形"],
+                correct: 1,
+                feedback: "正确！圆形没有角，可以滚动。"
+            },
+            {
+                question: "正方形有几个直角？",
+                options: ["1", "2", "3", "4"],
+                correct: 3,
+                feedback: "正确！正方形有四个直角。"
+            },
+            {
+                question: "下面哪个是长方形的特征？",
+                options: ["四条边都相等", "有三个角", "对边平行", "可以滚动"],
+                correct: 2,
+                feedback: "正确！长方形的对边平行且长度相等。"
+            },
+            {
+                question: "三角形有几个边？",
+                options: ["1", "2", "3", "4"],
+                correct: 2,
+                feedback: "正确！三角形有三条边。"
+            },
+            {
+                question: "下面哪个物品的形状是平行四边形？",
+                options: ["足球", "橡皮", "披萨", "钟表"],
+                correct: 1,
+                feedback: "正确！很多橡皮的形状是平行四边形。"
+            }
+        ];
+
+        // 当前状态
+        let currentShape = null;
+        let viewedShapes = new Set();
+        let currentQuestion = 0;
+        let score = 0;
+
+        // 形状卡片点击事件
+        shapeCards.forEach(card => {
+            card.addEventListener('click', function () {
+                const shape = this.dataset.shape;
+                currentShape = shape;
+
+                // 更新UI
+                shapeCards.forEach(c => c.classList.remove('active'));
+                this.classList.add('active');
+
+                shapeDetails.forEach(detail => detail.classList.remove('active'));
+                document.querySelector(`.shape-detail[data-detail="${shape}"]`).classList.add('active');
+
+                // 添加到已查看集合
+                viewedShapes.add(shape);
+                updateProgress();
+
+                // 如果所有形状都查看过，显示测验按钮
+                if (viewedShapes.size === shapeCards.length) {
+                    setTimeout(() => {
+                        quizContainer.classList.add('active');
+                        startQuiz();
+                    }, 500);
+                }
+            });
+        });
+
+        // 更新进度条
+        function updateProgress() {
+            const progress = (viewedShapes.size / shapeCards.length) * 100;
+            progressBar.style.width = `${progress}%`;
+        }
+
+        // 开始测验
+        function startQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            showQuestion();
+        }
+
+        // 显示问题
+        function showQuestion() {
+            if (currentQuestion >= quizQuestions.length) {
+                // 测验结束
+                showCompletion();
+                return;
+            }
+
+            const question = quizQuestions[currentQuestion];
+            quizQuestion.textContent = `问题 ${currentQuestion + 1}: ${question.question}`;
+
+            // 清空选项
+            quizOptions.innerHTML = '';
+
+            // 添加选项
+            question.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'quiz-option';
+                optionElement.textContent = option;
+                optionElement.dataset.index = index;
+                optionElement.addEventListener('click', selectAnswer);
+                quizOptions.appendChild(optionElement);
+            });
+
+            // 重置UI
+            quizFeedback.className = 'quiz-feedback';
+            quizFeedback.textContent = '';
+            quizNext.classList.remove('active');
+        }
+
+        // 选择答案
+        function selectAnswer(e) {
+            const selectedOption = e.target;
+            const question = quizQuestions[currentQuestion];
+            const options = document.querySelectorAll('.quiz-option');
+
+            // 禁用所有选项
+            options.forEach(opt => {
+                opt.style.pointerEvents = 'none';
+            });
+
+            // 标记选中的选项
+            selectedOption.classList.add('selected');
+
+            // 检查答案
+            if (parseInt(selectedOption.dataset.index) === question.correct) {
+                selectedOption.classList.add('correct');
+                quizFeedback.textContent = question.feedback;
+                quizFeedback.classList.add('correct');
+                score++;
+            } else {
+                selectedOption.classList.add('incorrect');
+                // 标记正确答案
+                options[question.correct].classList.add('correct');
+                quizFeedback.textContent = `正确答案是: ${question.options[question.correct]}`;
+                quizFeedback.classList.add('incorrect');
+            }
+
+            // 显示反馈和下一题按钮
+            quizFeedback.style.display = 'block';
+            quizNext.classList.add('active');
+        }
+
+        // 下一题
+        quizNext.addEventListener('click', function () {
+            currentQuestion++;
+            showQuestion();
+        });
+
+        // 显示完成消息
+        function showCompletion() {
+            quizContainer.classList.remove('active');
+            completionMessage.classList.add('active');
+            
+            // 计算正确率
+            const totalQuestions = quizQuestions.length;
+            const correctRate = score / totalQuestions;
+            
+            // 显示分数
+            scoreDisplay.textContent = `得分: ${score}/${totalQuestions}`;
+            
+            // 根据正确率显示星级
+            let stars = "";
+            let message = "";
+            
+            if (correctRate >= 0.9) {
+                stars = "★★★★★";
+                message = "太棒了！你是图形小专家！";
+            } else if (correctRate >= 0.7) {
+                stars = "★★★★☆";
+                message = "很好！你对图形有了很好的认识！";
+            } else if (correctRate >= 0.5) {
+                stars = "★★★☆☆";
+                message = "不错！继续努力，你会更棒的！";
+            } else if (correctRate >= 0.3) {
+                stars = "★★☆☆☆";
+                message = "加油！再多学习一下图形知识吧！";
+            } else {
+                stars = "★☆☆☆☆";
+                message = "没关系！再学一次，你会进步的！";
+            }
+            
+            starRating.textContent = stars;
+            completionMessageText.textContent = message;
+        }
+
+        // 重新开始
+        restartQuiz.addEventListener('click', function () {
+            resetActivity();
+        });
+
+        // 重置活动
+        function resetActivity() {
+            // 重置状态
+            currentShape = null;
+            viewedShapes = new Set();
+            currentQuestion = 0;
+            score = 0;
+
+            // 重置UI
+            shapeCards.forEach(c => c.classList.remove('active'));
+            shapeDetails.forEach(d => d.classList.remove('active'));
+            quizContainer.classList.remove('active');
+            completionMessage.classList.remove('active');
+            progressBar.style.width = '0%';
+
+            // 滚动到顶部
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+
+</html>
+</html>

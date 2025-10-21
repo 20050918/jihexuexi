@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>一年级图形认知 - 活动2：认识平面图形</title>
+  <style>
+    body{font-family:'Microsoft YaHei',sans-serif;background:#f5f9ff;margin:0;padding:0}
+    header{background:linear-gradient(135deg, #FF9A8B 0%, #FF6A88 100%);color:#fff;text-align:center;padding:18px;position:fixed;width:100%;top:0;z-index:100}
+    .grade-btn{margin:4px 8px;padding:8px 16px;border:none;border-radius:20px;background:#FF6A88;color:#fff;cursor:pointer;transition:.3s}
+    .grade-btn:hover{background:#FF4D6D}
+    .content-area{padding:160px 20px 30px;max-width:900px;margin:0 auto;text-align:center}
+    .back-btn-container {
+    width: 100%;
+    text-align: center;
+    margin-top: 30px;
+    gap: 10px;
+    display: flex;
+    justify-content: center;
+}
+    .back-btn{display:inline-block;padding:10px 20px;background:#FF6A88;color:#fff;border-radius:20px;text-decoration:none;transition:.3s}
+    .back-btn:hover{background:#FF4D6D}
+    .activity-title{color:#FF6A88;font-size:32px;margin-bottom:10px}
+    .activity-desc{font-size:18px;color:#555;margin-bottom:30px}
+    
+    /* 图形展示区 */
+    .shapes-container{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;margin-bottom:30px}
+    .shape-card{width:180px;height:180px;background:#fff;border-radius:15px;box-shadow:0 4px 15px rgba(0,0,0,.1);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:.3s}
+    .shape-card:hover{transform:translateY(-5px);box-shadow:0 8px 20px rgba(0,0,0,.15)}
+    .shape{width:100px;height:100px;margin-bottom:10px}
+    .shape-name{font-size:18px;font-weight:bold;color:#444}
+    
+    /* 图形样式 */
+    .circle{background:#FFD6FF;border-radius:50%}
+    .square{background:#C8E7FF}
+    .triangle{background:#FFE5B9;clip-path:polygon(50% 0, 100% 100%, 0 100%)}
+    .rectangle{background:#C9FFBF;width:140px;height:80px}
+    .oval{background:#FFCCCB;border-radius:50%;width:140px;height:100px}
+    .star{background:#FFFFD1;clip-path:polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%)}
+    
+    /* 图形详情区 */
+    .shape-detail{width:100%;max-width:600px;margin:0 auto 30px;background:#fff;border-radius:15px;box-shadow:0 4px 15px rgba(0,0,0,.1);padding:20px;display:none}
+    .detail-header{display:flex;align-items:center;margin-bottom:20px}
+    .detail-shape{width:80px;height:80px;margin-right:20px}
+    .detail-title{font-size:24px;color:#FF6A88;margin:0}
+    .detail-desc{text-align:left;font-size:16px;line-height:1.6;color:#555}
+    
+    /* 游戏区 */
+    .game-area{background:#fff;border-radius:15px;box-shadow:0 4px 15px rgba(0,0,0,.1);padding:20px;margin-bottom:30px}
+    .game-title{font-size:20px;color:#FF6A88;margin-bottom:15px}
+    .game-instructions{margin-bottom:20px;color:#555}
+    .game-board{display:grid;grid-template-columns:repeat(3, 1fr);gap:15px;margin-bottom:20px}
+    .game-cell{height:100px;background:#f9f9f9;border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.3s}
+    .game-cell:hover{background:#f0f0f0}
+    .game-result{font-size:18px;font-weight:bold;min-height:27px}
+    .correct{color:#2ecc71}
+    .incorrect{color:#e74c3c}
+    
+    @media(max-width:768px){
+      .shape-card{width:150px;height:150px}
+      .shape{width:80px;height:80px}
+      .game-board{grid-template-columns:repeat(2, 1fr)}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>一年级图形认知</h1>
+    <p>活动2：认识平面图形</p>
+  </header>
+ 
+  <div class="content-area">
+    <h2 class="activity-title">认识各种平面图形</h2>
+    <p class="activity-desc">点击下面的图形，了解它们的名称和特点！</p>
+
+    <!-- 图形展示区 -->
+    <div class="shapes-container">
+      <div class="shape-card" onclick="showDetail('circle')">
+        <div class="shape circle"></div>
+        <div class="shape-name">圆形</div>
+      </div>
+      <div class="shape-card" onclick="showDetail('square')">
+        <div class="shape square"></div>
+        <div class="shape-name">正方形</div>
+      </div>
+      <div class="shape-card" onclick="showDetail('triangle')">
+        <div class="shape triangle"></div>
+        <div class="shape-name">三角形</div>
+      </div>
+      <div class="shape-card" onclick="showDetail('rectangle')">
+        <div class="shape rectangle"></div>
+        <div class="shape-name">长方形</div>
+      </div>
+      <div class="shape-card" onclick="showDetail('oval')">
+        <div class="shape oval"></div>
+        <div class="shape-name">椭圆形</div>
+      </div>
+      <div class="shape-card" onclick="showDetail('star')">
+        <div class="shape star"></div>
+        <div class="shape-name">星形</div>
+      </div>
+    </div>
+
+    <!-- 图形详情区 -->
+    <div class="shape-detail" id="circle-detail">
+      <div class="detail-header">
+        <div class="detail-shape circle"></div>
+        <h3 class="detail-title">圆形</h3>
+      </div>
+      <p class="detail-desc">圆形是一个完全对称的图形，从中心到边缘的每一点距离都相等。生活中常见的圆形物品有：硬币、盘子、钟表等。</p>
+    </div>
+    
+    <div class="shape-detail" id="square-detail">
+      <div class="detail-header">
+        <div class="detail-shape square"></div>
+        <h3 class="detail-title">正方形</h3>
+      </div>
+      <p class="detail-desc">正方形有四条相等的边和四个直角。生活中常见的正方形物品有：魔方、骰子、便利贴等。</p>
+    </div>
+    
+    <div class="shape-detail" id="triangle-detail">
+      <div class="detail-header">
+        <div class="detail-shape triangle"></div>
+        <h3 class="detail-title">三角形</h3>
+      </div>
+      <p class="detail-desc">三角形有三条边和三个角。生活中常见的三角形物品有：三明治、三角尺、路标等。</p>
+    </div>
+    
+    <div class="shape-detail" id="rectangle-detail">
+      <div class="detail-header">
+        <div class="detail-shape rectangle"></div>
+        <h3 class="detail-title">长方形</h3>
+      </div>
+      <p class="detail-desc">长方形有四条边，对边相等且平行，有四个直角。生活中常见的长方形物品有：书本、门、手机等。</p>
+    </div>
+    
+    <div class="shape-detail" id="oval-detail">
+      <div class="detail-header">
+        <div class="detail-shape oval"></div>
+        <h3 class="detail-title">椭圆形</h3>
+      </div>
+      <p class="detail-desc">椭圆形像一个被拉长的圆形，有两个轴，一个长轴和一个短轴。生活中常见的椭圆形物品有：鸡蛋、橄榄球、眼镜镜片等。</p>
+    </div>
+    
+    <div class="shape-detail" id="star-detail">
+      <div class="detail-header">
+        <div class="detail-shape star"></div>
+        <h3 class="detail-title">星形</h3>
+      </div>
+      <p class="detail-desc">星形通常有五个或更多个尖角，看起来像天上的星星。生活中常见的星形物品有：星星贴纸、奖章、海星等。</p>
+    </div>
+
+    <!-- 游戏区 -->
+    <div class="game-area">
+      <h3 class="game-title">图形识别小游戏</h3>
+      <p class="game-instructions">请找出所有的<span id="target-shape">圆形</span>！点击你认为正确的图形。</p>
+      
+      <div class="game-board" id="game-board">
+        <!-- 游戏单元格将通过JavaScript动态生成 -->
+      </div>
+      
+      <div class="game-result" id="game-result"></div>
+      <button class="control-btn" onclick="initGame()">🔄 重新开始</button>
+    </div>
+
+    <div class="back-btn-container">
+      <a href="grade1.html" class="back-btn">返回一年级主页</a>
+      <a href="index.html" class="back-btn">返回首页</a>
+    </div>
+  </div>
+
+  <script>
+    // 显示图形详情
+    function showDetail(shape) {
+      // 隐藏所有详情
+      document.querySelectorAll('.shape-detail').forEach(detail => {
+        detail.style.display = 'none';
+      });
+      
+      // 显示选中的详情
+      document.getElementById(shape + '-detail').style.display = 'block';
+      
+      // 滚动到详情区域
+      document.getElementById(shape + '-detail').scrollIntoView({behavior: 'smooth'});
+    }
+    
+    // 游戏逻辑
+    let targetShape = '';
+    let correctSelections = 0;
+    let totalCorrect = 0;
+    
+    function initGame() {
+      const shapes = ['circle', 'square', 'triangle', 'rectangle', 'oval', 'star'];
+      targetShape = shapes[Math.floor(Math.random() * shapes.length)];
+      
+      // 更新目标形状名称
+      const shapeNames = {
+        'circle': '圆形',
+        'square': '正方形',
+        'triangle': '三角形',
+        'rectangle': '长方形',
+        'oval': '椭圆形',
+        'star': '星形'
+      };
+      
+      document.getElementById('target-shape').textContent = shapeNames[targetShape];
+      document.getElementById('game-result').textContent = '';
+      document.getElementById('game-result').className = 'game-result';
+      
+      // 生成游戏板
+      const gameBoard = document.getElementById('game-board');
+      gameBoard.innerHTML = '';
+      
+      // 确定正确答案的数量（2-4个）
+      totalCorrect = Math.floor(Math.random() * 3) + 2;
+      correctSelections = 0;
+      
+      // 创建包含正确答案的数组
+      const answers = Array(totalCorrect).fill(targetShape);
+      
+      // 填充其他形状直到有9个单元格
+      while(answers.length < 9) {
+        const randomShape = shapes[Math.floor(Math.random() * shapes.length)];
+        if(randomShape !== targetShape) {
+          answers.push(randomShape);
+        }
+      }
+      
+      // 打乱数组顺序
+      for(let i = answers.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [answers[i], answers[j]] = [answers[j], answers[i]];
+      }
+      
+      // 创建游戏单元格
+      answers.forEach(shape => {
+        const cell = document.createElement('div');
+        cell.className = 'game-cell';
+        cell.innerHTML = `<div class="shape ${shape}"></div>`;
+        cell.onclick = function() {
+          if(shape === targetShape) {
+            this.style.background = '#e8f5e9';
+            this.onclick = null; // 防止重复点击
+            correctSelections++;
+            
+            if(correctSelections === totalCorrect) {
+              document.getElementById('game-result').textContent = '太棒了！你找到了所有的目标图形！';
+              document.getElementById('game-result').className = 'game-result correct';
+            }
+          } else {
+            this.style.background = '#ffebee';
+            document.getElementById('game-result').textContent = '再试一次！这个不是目标图形。';
+            document.getElementById('game-result').className = 'game-result incorrect';
+            
+            // 恢复点击功能
+            setTimeout(() => {
+              this.style.background = '#f9f9f9';
+            }, 1000);
+          }
+        };
+        gameBoard.appendChild(cell);
+      });
+    }
+    
+    // 页面加载时初始化游戏
+    window.onload = function() {
+      initGame();
+    };
+  </script>
+</body>
+</html>

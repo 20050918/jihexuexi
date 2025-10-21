@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>六年级几何探险 - 坐标系探索</title>
+    <style>
+        /* 全局样式 */
+        body {
+            font-family: 'Arial Rounded MT Bold', 'Microsoft YaHei', sans-serif;
+            background-color: #f5f9ff;
+            margin: 0;
+            padding: 0;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .grade-selector {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 15px;
+            background-color: #e3f2fd;
+            position: fixed;
+            width: 100%;
+            top: 100px;
+            z-index: 99;
+        }
+        
+        .grade-btn {
+            margin: 5px;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 20px;
+            background-color: #4a6baf;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .grade-btn:hover {
+            background-color: #3a56a0;
+        }
+        
+        .content-area {
+            padding: 180px 20px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .back-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #6a11cb;
+            color: white;
+            border-radius: 20px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background-color: #2575fc;
+        }
+
+        .back-btn-container {
+            width: 100%;
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        /* 活动2特定样式 */
+        .activity-title {
+            text-align: center;
+            color: #2575fc;
+            margin-bottom: 30px;
+            font-size: 32px;
+        }
+        
+        .activity-description {
+            text-align: center;
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .coordinate-system {
+            width: 100%;
+            max-width: 600px;
+            height: 400px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .coordinate-plane {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+        
+        .axis {
+            position: absolute;
+            background-color: #333;
+        }
+        
+        .x-axis {
+            width: 100%;
+            height: 2px;
+            bottom: 50%;
+            left: 0;
+        }
+        
+        .y-axis {
+            width: 2px;
+            height: 100%;
+            left: 50%;
+            top: 0;
+        }
+        
+        .origin {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background-color: #333;
+            border-radius: 50%;
+            left: calc(50% - 6px);
+            bottom: calc(50% - 6px);
+        }
+        
+        .point {
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background-color: #ff5252;
+            border-radius: 50%;
+            cursor: pointer;
+            transform: translate(-50%, 50%);
+            transition: all 0.3s;
+            z-index: 10;
+        }
+        
+        .point:hover {
+            transform: translate(-50%, 50%) scale(1.3);
+            background-color: #ff1744;
+        }
+        
+        .coordinates-display {
+            position: absolute;
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 10px 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            font-size: 16px;
+            display: none;
+            z-index: 20;
+            min-width: 80px;
+            text-align: center;
+        }
+        
+        .coordinate-info {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f0f7ff;
+            border-radius: 10px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .coordinate-info h3 {
+            color: #2575fc;
+            margin-top: 0;
+        }
+        
+        .coordinate-examples {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 20px;
+            justify-content: center;
+        }
+        
+        .example-card {
+            background-color: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            width: 200px;
+            text-align: center;
+        }
+        
+        .example-card h4 {
+            margin-top: 0;
+            color: #6a11cb;
+        }
+        
+        .quiz-container {
+            margin-top: 40px;
+            padding: 20px;
+            background-color: #e8f5e9;
+            border-radius: 10px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .quiz-question {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #2e7d32;
+        }
+        
+        .quiz-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        
+        .quiz-option {
+            padding: 15px;
+            background-color: white;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        
+        .quiz-option:hover {
+            border-color: #6a11cb;
+        }
+        
+        .quiz-option.selected {
+            background-color: #d1c4e9;
+            border-color: #6a11cb;
+        }
+        
+        .quiz-option.correct {
+            background-color: #c8e6c9;
+            border-color: #2e7d32;
+        }
+        
+        .quiz-option.incorrect {
+            background-color: #ffcdd2;
+            border-color: #c62828;
+        }
+        
+        .quiz-feedback {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+        }
+        
+        .quiz-feedback.correct {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            display: block;
+        }
+        
+        .quiz-feedback.incorrect {
+            background-color: #ffebee;
+            color: #c62828;
+            display: block;
+        }
+        
+        .quiz-next {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #6a11cb;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            display: none;
+        }
+        
+        .quiz-next.active {
+            display: inline-block;
+        }
+        
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .content-area {
+                padding-top: 160px;
+            }
+            
+            .grade-selector {
+                top: 80px;
+            }
+            
+            .coordinate-system {
+                height: 300px;
+            }
+            
+            .quiz-options {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .activity-title {
+                font-size: 28px;
+            }
+            
+            .activity-description {
+                font-size: 16px;
+            }
+            
+            .coordinate-system {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>六年级几何探险</h1>
+        <p>探索坐标系与点的位置</p>
+    </header>
+    
+    <div class="grade-selector">
+        <a href="grade1.html" class="grade-btn">一年级</a>
+        <a href="grade2.html" class="grade-btn">二年级</a>
+        <a href="grade3.html" class="grade-btn">三年级</a>
+        <a href="grade4.html" class="grade-btn">四年级</a>
+        <a href="grade5.html" class="grade-btn">五年级</a>
+        <a href="grade6.html" class="grade-btn" style="background-color: #3a56a0;">六年级</a>
+    </div>
+
+    <div class="content-area">
+        <h2 class="activity-title">活动2：坐标系探索</h2>
+        <p class="activity-description">学习直角坐标系，理解x轴和y轴，探索点在坐标系中的位置表示方法。</p>
+        
+        <div class="coordinate-system">
+            <div class="coordinate-plane">
+                <div class="axis x-axis"></div>
+                <div class="axis y-axis"></div>
+                <div class="origin"></div>
+                
+                <!-- 坐标点将由JavaScript动态添加 -->
+            </div>
+        </div>
+        
+        <div class="coordinate-info">
+            <h3>什么是直角坐标系？</h3>
+            <p>直角坐标系由两条互相垂直的数轴组成：水平方向的x轴和垂直方向的y轴。两条轴的交点称为原点，坐标为(0,0)。</p>
+            <p>坐标系中的任何点都可以用一对数字(x,y)来表示，x值表示点在x轴上的位置，y值表示点在y轴上的位置。</p>
+            
+            <h3>尝试点击坐标系中的点，查看它们的坐标！</h3>
+            
+            <div class="coordinate-examples">
+                <div class="example-card">
+                    <h4>第一象限点</h4>
+                    <p>(3, 4)</p>
+                    <p>x>0, y>0</p>
+                </div>
+                <div class="example-card">
+                    <h4>第二象限点</h4>
+                    <p>(-2, 5)</p>
+                    <p>x<0, y>0</p>
+                </div>
+                <div class="example-card">
+                    <h4>第三象限点</h4>
+                    <p>(-4, -3)</p>
+                    <p>x<0, y<0</p>
+                </div>
+                <div class="example-card">
+                    <h4>第四象限点</h4>
+                    <p>(5, -2)</p>
+                    <p>x>0, y<0</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="quiz-container">
+            <h3>小测验</h3>
+            <div class="quiz-question">在坐标系中，点(-3, 4)位于哪个象限？</div>
+            <div class="quiz-options">
+                <div class="quiz-option" data-correct="false">第一象限</div>
+                <div class="quiz-option" data-correct="true">第二象限</div>
+                <div class="quiz-option" data-correct="false">第三象限</div>
+                <div class="quiz-option" data-correct="false">第四象限</div>
+            </div>
+            <div class="quiz-feedback"></div>
+            <button class="quiz-next">重新答题</button>
+        </div>
+        
+        <div class="back-btn-container">
+            <a href="grade6.html" class="back-btn">返回六年级主页</a>
+            <a href="index.html" class="back-btn">返回首页</a>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 获取坐标系容器
+            const coordinatePlane = document.querySelector('.coordinate-plane');
+            const coordinateSystem = document.querySelector('.coordinate-system');
+            
+            // 定义要显示的点
+            const points = [
+                { x: 3, y: 4, color: '#ff5252' },
+                { x: -2, y: 5, color: '#ff9800' },
+                { x: -4, y: -3, color: '#4caf50' },
+                { x: 5, y: -2, color: '#2196f3' },
+                { x: 0, y: 4, color: '#9c27b0' },
+                { x: -3, y: 0, color: '#795548' }
+            ];
+            
+            // 创建坐标显示元素
+            const coordinatesDisplay = document.createElement('div');
+            coordinatesDisplay.className = 'coordinates-display';
+            coordinateSystem.appendChild(coordinatesDisplay);
+            
+            // 坐标系尺寸和原点位置
+            const width = coordinateSystem.offsetWidth;
+            const height = coordinateSystem.offsetHeight;
+            const originX = width / 2;
+            const originY = height / 2;
+            const scale = 30; // 每个单位对应的像素数
+            
+            // 添加点到坐标系
+            points.forEach(point => {
+                const pointElement = document.createElement('div');
+                pointElement.className = 'point';
+                pointElement.style.backgroundColor = point.color;
+                
+                // 计算点的位置（将数学坐标转换为屏幕坐标）
+                const screenX = originX + point.x * scale;
+                const screenY = originY - point.y * scale; // 注意y轴方向相反
+                
+                pointElement.style.left = `${screenX}px`;
+                pointElement.style.bottom = `${screenY}px`;
+                
+              pointElement.addEventListener('click', function(e) {
+    e.stopPropagation();
+
+    // 获取点击位置相对于坐标系的像素坐标
+    const rect = coordinateSystem.getBoundingClientRect();
+    const clickX = e.clientX - rect.left;
+    const clickY = rect.bottom - e.clientY; // 翻转Y轴
+
+    // 转换为数学坐标（相对于原点）
+    const mathX = ((clickX - originX) / scale).toFixed(1);
+    const mathY = ((clickY - originY) / scale).toFixed(1);
+
+    // 显示相对坐标
+    coordinatesDisplay.textContent = `(${mathX}, ${mathY})`;
+    coordinatesDisplay.style.display = 'block';
+
+    // 定位显示框
+    let displayX = clickX - coordinatesDisplay.offsetWidth / 2;
+    let displayY = e.clientY - rect.top - coordinatesDisplay.offsetHeight - 10;
+
+    if (displayX < 0) displayX = 5;
+    if (displayX + coordinatesDisplay.offsetWidth > width) displayX = width - coordinatesDisplay.offsetWidth - 5;
+    if (displayY < 0) displayY = e.clientY - rect.top + 10;
+
+    coordinatesDisplay.style.left = `${displayX}px`;
+    coordinatesDisplay.style.top = `${displayY}px`;
+});
+                
+                coordinatePlane.appendChild(pointElement);
+            });
+            
+            // 点击坐标系其他区域隐藏坐标显示
+            coordinateSystem.addEventListener('click', function(e) {
+                if (!e.target.classList.contains('point')) {
+                    coordinatesDisplay.style.display = 'none';
+                }
+            });
+            
+            // 小测验功能
+            const quizOptions = document.querySelectorAll('.quiz-option');
+            const quizFeedback = document.querySelector('.quiz-feedback');
+            const quizNext = document.querySelector('.quiz-next');
+            
+            quizOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    // 移除之前的选择
+                    quizOptions.forEach(opt => opt.classList.remove('selected'));
+                    
+                    // 标记当前选择
+                    this.classList.add('selected');
+                    
+                    // 检查答案
+                    const isCorrect = this.getAttribute('data-correct') === 'true';
+                    
+                    if (isCorrect) {
+                        quizFeedback.textContent = '答对了！点(-3,4)的x坐标为负，y坐标为正，位于第二象限。';
+                        quizFeedback.className = 'quiz-feedback correct';
+                    } else {
+                        quizFeedback.textContent = '再想想，点(-3,4)的x坐标为负，y坐标为正，应该在哪个象限呢？';
+                        quizFeedback.className = 'quiz-feedback incorrect';
+                    }
+                    
+                    quizNext.classList.add('active');
+                });
+            });
+            
+            quizNext.addEventListener('click', function() {
+                // 这里可以添加更多题目或重置当前题目
+                quizOptions.forEach(opt => {
+                    opt.classList.remove('selected', 'correct', 'incorrect');
+                });
+                quizFeedback.className = 'quiz-feedback';
+                quizFeedback.textContent = '';
+                quizNext.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>

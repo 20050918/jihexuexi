@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>四年级几何探险 - 活动2：角度测量专家</title>
+    <style>
+        header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+        }
+
+        .grade-selector {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 15px;
+            background-color: #e3f2fd;
+            position: fixed;
+            width: 100%;
+            top: 100px;
+            z-index: 99;
+        }
+
+        .grade-btn {
+            margin: 5px;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 20px;
+            background-color: #4a6baf;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .grade-btn:hover {
+            background-color: #3a56a0;
+        }
+
+        .content-area {
+            padding: 180px 20px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .back-btn-container {
+            width: 100%;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #6a11cb;
+            color: white;
+            border-radius: 20px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background-color: #2575fc;
+        }
+
+        .activity-title {
+            text-align: center;
+            color: #2575fc;
+            margin-bottom: 20px;
+            font-size: 32px;
+        }
+
+        .activity-description {
+            text-align: center;
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 30px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .workspace {
+            position: relative;
+            width: 800px;
+            height: 500px;
+            margin: 0 auto 30px;
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .angle-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .angle-line {
+            position: absolute;
+            background: #e74c3c;
+            transform-origin: 0 0;
+            height: 4px;
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+
+        .angle-line.line1 {
+            width: 200px;
+            transform: rotate(0deg);
+        }
+
+        .angle-line.line2 {
+            width: 200px;
+            transform: rotate(60deg);
+        }
+
+        .vertex {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: #333;
+            border-radius: 50%;
+            top: -6px;
+            left: -6px;
+        }
+
+        .angle-arc {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            top: -60px;
+            left: -60px;
+            /* 移除边框样式，只保留背景渐变 */
+            background: conic-gradient(from 0deg, #3498db 0deg, #3498db 60deg, transparent 60deg);
+        }
+
+        .measurement-display {
+            position: absolute;
+            top: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #e8f5e9;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            color: #2e7d32;
+            font-size: 18px;
+        }
+
+        .control-panel {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .control-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            background: #4a6baf;
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .control-btn:hover {
+            background: #3a56a0;
+        }
+
+        .angle-bank {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .angle-item {
+            width: 120px;
+            height: 90px;
+            object-fit: contain;
+            cursor: pointer;
+            border-radius: 10px;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .angle-item:hover {
+            transform: scale(1.05);
+            border-color: #6a11cb;
+            box-shadow: 0 4px 12px rgba(106, 17, 203, 0.25);
+        }
+
+        .mini-angle {
+            width: 80px;
+            height: 60px;
+            margin: 0 auto 10px;
+            position: relative;
+        }
+
+        .mini-line {
+            position: absolute;
+            background: #e74c3c;
+            transform-origin: 40px 40px;
+            height: 2px;
+            border-radius: 1px;
+        }
+
+        .mini-line1 {
+            width: 30px;
+            transform: rotate(0deg);
+            top: 40px;
+            left: 10px;
+        }
+
+        .mini-line2 {
+            width: 30px;
+            transform: rotate(45deg);
+            top: 40px;
+            left: 40px;
+        }
+
+        .angle-label {
+            font-size: 14px;
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            .workspace {
+                width: 100%;
+                max-width: 400px;
+                height: 400px;
+            }
+
+            .angle-line {
+                width: 150px;
+            }
+
+            .angle-bank {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>四年级几何探险</h1>
+        <p>活动2：角度测量专家</p>
+    </header>
+
+    <div class="content-area">
+        <h2 class="activity-title">用“量角器鼠标”测量角度</h2>
+        <div class="activity-description">
+            点击下方角度卡片，可切换不同角度。
+        </div>
+
+        <!-- 角度库 -->
+        <div class="angle-bank">
+            <img class="angle-item" src="images/angles/30.png" alt="30°" onclick="setAngle(30)">
+            <img class="angle-item" src="images/angles/45.png" alt="45°" onclick="setAngle(45)">
+            <img class="angle-item" src="images/angles/60.png" alt="60°" onclick="setAngle(60)">
+            <img class="angle-item" src="images/angles/90.png" alt="90°" onclick="setAngle(90)">
+            <img class="angle-item" src="images/angles/120.png" alt="120°" onclick="setAngle(120)">
+            <img class="angle-item" src="images/angles/150.png" alt="150°" onclick="setAngle(150)">
+        </div>
+    </div>
+
+    <!-- 工作区 -->
+    <div class="workspace" id="workspace">
+        <div class="angle-container">
+            <div class="angle-line line1" id="line1"></div>
+            <div class="angle-line line2" id="line2"></div>
+            <div class="vertex"></div>
+            <div class="angle-arc"></div>
+            <div class="measurement-display" id="measurement-display">60°</div>
+        </div>
+    </div>
+
+    <!-- 控制面板 -->
+    <div class="control-panel">
+        <button class="control-btn" onclick="setAngle(currentAngle - 5)">➖ 减 5°</button>
+        <button class="control-btn" onclick="setAngle(currentAngle + 5)">➕ 增 5°</button>
+        <button class="control-btn" onclick="randomAngle()">🎲 随机角度</button>
+    </div>
+
+    <div class="back-btn-container">
+        <a href="grade4.html" class="back-btn">返回四年级主页</a>
+        <a href="index.html" class="back-btn">返回首页</a>
+    </div>
+    </div>
+
+    <script>
+        let currentAngle = 60;
+        let isDragging = false;
+        let startX = 0;
+        let startAngle = 0;
+
+        const line2 = document.getElementById('line2');
+        const workspace = document.getElementById('workspace');
+        const measurementDisplay = document.getElementById('measurement-display');
+
+        // 初始化角度
+        function setAngle(angle) {
+            currentAngle = Math.max(0, Math.min(180, angle));
+            line2.style.transform = `rotate(${currentAngle}deg)`;
+            measurementDisplay.textContent = `${currentAngle}°`;
+            updateArc();
+        }
+
+        // 更新角度弧（从水平线开始）
+        function updateArc() {
+            const arc = document.querySelector('.angle-arc');
+            // 关键：from -90deg（水平线向右），阴影覆盖到 currentAngle（目标角度）
+            arc.style.background = `conic-gradient(from -90deg, #3498db -90deg, #3498db ${currentAngle}deg, transparent ${currentAngle}deg)`;
+        }
+
+        // 随机角度
+        function randomAngle() {
+            setAngle(Math.floor(Math.random() * 160) + 20); // 20-180
+        }
+
+        // 鼠标拖动功能
+        line2.addEventListener('mousedown', (e) => {
+            isDragging = true;
+            startX = e.clientX;
+            startAngle = currentAngle;
+            e.preventDefault();
+        });
+
+        document.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+
+            const deltaX = e.clientX - startX;
+            const newAngle = startAngle + deltaX * 0.5;
+            setAngle(newAngle);
+        });
+
+        document.addEventListener('mouseup', () => {
+            isDragging = false;
+        });
+
+        // 初始化
+        setAngle(currentAngle);
+    </script>
+</body>
+
+</html>

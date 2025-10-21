@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>四年级几何探险 - 活动1：线段、直线、射线</title>
+    <style>
+        /* 全局样式 */
+        body {
+            font-family: 'Arial Rounded MT Bold', 'Microsoft YaHei', sans-serif;
+            background-color: #f5f9ff;
+            margin: 0;
+            padding: 0;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .grade-selector {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 15px;
+            background-color: #e3f2fd;
+            position: fixed;
+            width: 100%;
+            top: 100px;
+            z-index: 99;
+        }
+        
+        .grade-btn {
+            margin: 5px;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 20px;
+            background-color: #4a6baf;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .grade-btn:hover {
+            background-color: #3a56a0;
+        }
+        
+        .content-area {
+            padding: 180px 20px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .back-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #6a11cb;
+            color: white;
+            border-radius: 20px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background-color: #2575fc;
+        }
+
+        .back-btn-container {
+            width: 100%;
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        /* 活动1特定样式 */
+        .activity-title {
+            text-align: center;
+            color: #2575fc;
+            margin-bottom: 30px;
+            font-size: 32px;
+        }
+        
+        .activity-description {
+            text-align: center;
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .concept-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .concept-card {
+            background-color: #f9f9f9;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 3px solid transparent;
+        }
+
+        .concept-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .concept-card.active {
+            border-color: #6a11cb;
+            background-color: #e6e6ff;
+        }
+
+        .concept-svg {
+            width: 100%;
+            height: 200px;
+            margin-bottom: 15px;
+        }
+
+        .concept-name {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .concept-description {
+            font-size: 16px;
+            color: #666;
+            min-height: 60px;
+        }
+
+        .concept-detail {
+            display: none;
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f0f7ff;
+            border-radius: 10px;
+            animation: fadeIn 0.5s;
+        }
+
+        .concept-detail.active {
+            display: block;
+        }
+
+        .concept-detail-title {
+            font-size: 22px;
+            color: #2575fc;
+            margin-bottom: 15px;
+        }
+
+        .properties-list {
+            text-align: left;
+            max-width: 600px;
+            margin: 0 auto;
+            padding-left: 20px;
+        }
+
+        .properties-list li {
+            margin-bottom: 10px;
+            font-size: 16px;
+            color: #555;
+        }
+
+        .comparison-table {
+            width: 100%;
+            max-width: 800px;
+            margin: 20px auto;
+            border-collapse: collapse;
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .comparison-table th {
+            background-color: #6a11cb;
+            color: white;
+            font-weight: bold;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .quiz-container {
+            margin-top: 40px;
+            padding: 20px;
+            background-color: #e8f5e9;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .quiz-container.active {
+            display: block;
+        }
+
+        .quiz-question {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #2e7d32;
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .quiz-option {
+            padding: 15px;
+            background-color: white;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .quiz-option:hover {
+            border-color: #6a11cb;
+        }
+
+        .quiz-option.selected {
+            background-color: #d1c4e9;
+            border-color: #6a11cb;
+        }
+
+        .quiz-option.correct {
+            background-color: #c8e6c9;
+            border-color: #2e7d32;
+        }
+
+        .quiz-option.incorrect {
+            background-color: #ffcdd2;
+            border-color: #c62828;
+        }
+
+        .quiz-feedback {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .quiz-feedback.correct {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            display: block;
+        }
+
+        .quiz-feedback.incorrect {
+            background-color: #ffebee;
+            color: #c62828;
+            display: block;
+        }
+
+        .quiz-next {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #6a11cb;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            display: none;
+        }
+
+        .quiz-next.active {
+            display: inline-block;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 10px;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #6a11cb, #2575fc);
+            border-radius: 5px;
+            width: 0%;
+            transition: width 0.5s;
+        }
+
+        .completion-message {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #e8f5e9;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .completion-message.active {
+            display: block;
+            animation: bounce 0.5s;
+        }
+
+        .star-rating {
+            font-size: 40px;
+            color: #ffc107;
+            margin: 15px 0;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-20px);}
+            60% {transform: translateY(-10px);}
+        }
+
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .content-area {
+                padding-top: 160px;
+            }
+            
+            .grade-selector {
+                top: 80px;
+            }
+            
+            .concept-container {
+                grid-template-columns: 1fr;
+            }
+
+            .quiz-options {
+                grid-template-columns: 1fr;
+            }
+
+            .comparison-table {
+                font-size: 14px;
+            }
+
+            .comparison-table th,
+            .comparison-table td {
+                padding: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .activity-title {
+                font-size: 24px;
+            }
+            
+            .activity-description {
+                font-size: 16px;
+            }
+
+            .concept-name {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>四年级几何探险</h1>
+        <p>活动1：线条艺术家</p>
+    </header>
+    
+    <div class="grade-selector">
+        <a href="grade1.html" class="grade-btn">一年级</a>
+        <a href="grade2.html" class="grade-btn">二年级</a>
+        <a href="grade3.html" class="grade-btn">三年级</a>
+        <a href="grade4.html" class="grade-btn" style="background-color: #3a56a0;">四年级</a>
+        <a href="grade5.html" class="grade-btn">五年级</a>
+        <a href="grade6.html" class="grade-btn">六年级</a>
+    </div>
+
+    <div class="content-area">
+        <h2 class="activity-title">绘制并区分线段、直线、射线</h2>
+        
+        <div class="activity-description">
+            欢迎来到线的世界！在这里，你将学习三种不同的线：线段、直线和射线。
+            它们看起来相似，但各有特点。点击下面的卡片，发现它们的秘密吧！
+        </div>
+
+        <div class="concept-container">
+            <!-- 线段卡片 -->
+            <div class="concept-card" onclick="showDetail('segment')">
+                <svg class="concept-svg" viewBox="0 0 300 200">
+                    <!-- 线段 -->
+                    <line x1="50" y1="100" x2="250" y2="100" stroke="#e74c3c" stroke-width="8" stroke-linecap="round"/>
+                    <!-- 端点 -->
+                    <circle cx="50" cy="100" r="8" fill="#c0392b"/>
+                    <circle cx="250" cy="100" r="8" fill="#c0392b"/>
+                    <!-- 标签 -->
+                    <text x="150" y="130" text-anchor="middle" font-size="16" fill="#333">有两个端点</text>
+                </svg>
+                <div class="concept-name">线段</div>
+                <div class="concept-description">有两个端点，长度有限</div>
+            </div>
+
+            <!-- 直线卡片 -->
+            <div class="concept-card" onclick="showDetail('line')">
+                <svg class="concept-svg" viewBox="0 0 300 200">
+                    <!-- 直线（用箭头表示无限延伸） -->
+                    <line x1="0" y1="100" x2="300" y2="100" stroke="#3498db" stroke-width="8" stroke-linecap="round"/>
+                    <!-- 箭头 -->
+                    <polygon points="290,95 300,100 290,105" fill="#2980b9"/>
+                    <polygon points="10,95 0,100 10,105" fill="#2980b9"/>
+                    <!-- 标签 -->
+                    <text x="150" y="130" text-anchor="middle" font-size="16" fill="#333">没有端点</text>
+                </svg>
+                <div class="concept-name">直线</div>
+                <div class="concept-description">没有端点，向两端无限延伸</div>
+            </div>
+
+            <!-- 射线卡片 -->
+            <div class="concept-card" onclick="showDetail('ray')">
+                <svg class="concept-svg" viewBox="0 0 300 200">
+                    <!-- 射线 -->
+                    <line x1="50" y1="100" x2="280" y2="100" stroke="#2ecc71" stroke-width="8" stroke-linecap="round"/>
+                    <!-- 端点 -->
+                    <circle cx="50" cy="100" r="8" fill="#27ae60"/>
+                    <!-- 箭头 -->
+                    <polygon points="270,95 280,100 270,105" fill="#27ae60"/>
+                    <!-- 标签 -->
+                    <text x="150" y="130" text-anchor="middle" font-size="16" fill="#333">有一个端点</text>
+                </svg>
+                <div class="concept-name">射线</div>
+                <div class="concept-description">有一个端点，向一端无限延伸</div>
+            </div>
+        </div>
+
+        <!-- 详细信息区域 -->
+        <div id="segment-detail" class="concept-detail">
+            <div class="concept-detail-title">线段的特点</div>
+            <ul class="properties-list">
+                <li>✏️ 有两个端点</li>
+                <li>📏 长度可以测量</li>
+                <li>🎯 有确定的长度</li>
+                <li>💡 例子：书本的边、桌子的边缘</li>
+            </ul>
+            <div style="text-align: center; margin-top: 20px;">
+                <svg width="400" height="100" viewBox="0 0 400 100">
+                    <text x="200" y="30" text-anchor="middle" font-size="18" fill="#333">线段 AB</text>
+                    <line x1="100" y1="60" x2="300" y2="60" stroke="#e74c3c" stroke-width="6" stroke-linecap="round"/>
+                    <circle cx="100" cy="60" r="6" fill="#c0392b"/>
+                    <circle cx="300" cy="60" r="6" fill="#c0392b"/>
+                    <text x="100" y="85" text-anchor="middle" font-size="14" fill="#333">A</text>
+                    <text x="300" y="85" text-anchor="middle" font-size="14" fill="#333">B</text>
+                </svg>
+            </div>
+        </div>
+
+        <div id="line-detail" class="concept-detail">
+            <div class="concept-detail-title">直线的特点</div>
+            <ul class="properties-list">
+                <li>✏️ 没有端点</li>
+                <li>🔄 向两端无限延伸</li>
+                <li>📏 长度无法测量（无限长）</li>
+                <li>💡 例子：想象一条永远走不到尽头的路</li>
+            </ul>
+            <div style="text-align: center; margin-top: 20px;">
+                <svg width="400" height="100" viewBox="0 0 400 100">
+                    <text x="200" y="30" text-anchor="middle" font-size="18" fill="#333">直线 l</text>
+                    <line x1="50" y1="60" x2="350" y2="60" stroke="#3498db" stroke-width="6" stroke-linecap="round"/>
+                    <polygon points="340,55 350,60 340,65" fill="#2980b9"/>
+                    <polygon points="60,55 50,60 60,65" fill="#2980b9"/>
+                    <text x="200" y="85" text-anchor="middle" font-size="14" fill="#333">l</text>
+                </svg>
+            </div>
+        </div>
+
+        <div id="ray-detail" class="concept-detail">
+            <div class="concept-detail-title">射线的特点</div>
+            <ul class="properties-list">
+                <li>✏️ 有一个端点</li>
+                <li>➡️ 向一端无限延伸</li>
+                <li>📏 长度无法测量（无限长）</li>
+                <li>💡 例子：手电筒发出的光、太阳发出的光线</li>
+            </ul>
+            <div style="text-align: center; margin-top: 20px;">
+                <svg width="400" height="100" viewBox="0 0 400 100">
+                    <text x="200" y="30" text-anchor="middle" font-size="18" fill="#333">射线 OA</text>
+                    <line x1="100" y1="60" x2="320" y2="60" stroke="#2ecc71" stroke-width="6" stroke-linecap="round"/>
+                    <circle cx="100" cy="60" r="6" fill="#27ae60"/>
+                    <polygon points="310,55 320,60 310,65" fill="#27ae60"/>
+                    <text x="100" y="85" text-anchor="middle" font-size="14" fill="#333">O</text>
+                    <text x="320" y="85" text-anchor="middle" font-size="14" fill="#333">A</text>
+                </svg>
+            </div>
+        </div>
+
+        <!-- 对比表格 -->
+        <div class="concept-detail" style="display: block; margin-top: 40px;">
+            <div class="concept-detail-title">三种线的对比</div>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>特征</th>
+                        <th>线段</th>
+                        <th>直线</th>
+                        <th>射线</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>端点数量</strong></td>
+                        <td>2个</td>
+                        <td>0个</td>
+                        <td>1个</td>
+                    </tr>
+                    <tr>
+                        <td><strong>长度</strong></td>
+                        <td>有限</td>
+                        <td>无限</td>
+                        <td>无限</td>
+                    </tr>
+                    <tr>
+                        <td><strong>延伸方向</strong></td>
+                        <td>不延伸</td>
+                        <td>向两端延伸</td>
+                        <td>向一端延伸</td>
+                    </tr>
+                    <tr>
+                        <td><strong>表示方法</strong></td>
+                        <td>AB 或线段AB</td>
+                        <td>l 或直线AB</td>
+                        <td>OA 或射线OA</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 测验区域 -->
+        <div class="quiz-container" id="quiz-container">
+            <div class="quiz-question" id="quiz-question">点击选项选择正确答案</div>
+            <div class="quiz-options" id="quiz-options"></div>
+            <div class="quiz-feedback" id="quiz-feedback"></div>
+            <button class="quiz-next" id="quiz-next" onclick="nextQuestion()">下一题</button>
+            
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+        </div>
+
+        <!-- 完成信息 -->
+        <div class="completion-message" id="completion-message">
+            <h3>🎉 恭喜你完成了所有练习！</h3>
+            <div class="star-rating">⭐⭐⭐</div>
+            <p>你已经掌握了线段、直线和射线的知识！</p>
+            <button class="quiz-next active" onclick="resetQuiz()">再试一次</button>
+        </div>
+
+        <div class="back-btn-container">
+            <a href="grade4.html" class="back-btn">返回四年级主页</a>
+            <a href="index.html" class="back-btn">返回首页</a>
+        </div>
+    </div>
+
+    <script>
+        let currentQuestion = 0;
+        let score = 0;
+        let questions = [
+            {
+                question: "下图表示的是什么？",
+                svg: `<svg width="200" height="60" viewBox="0 0 200 60">
+                    <line x1="30" y1="30" x2="170" y2="30" stroke="#e74c3c" stroke-width="6" stroke-linecap="round"/>
+                    <circle cx="30" cy="30" r="5" fill="#c0392b"/>
+                    <circle cx="170" cy="30" r="5" fill="#c0392b"/>
+                </svg>`,
+                options: ["线段", "直线", "射线"],
+                correct: 0
+            },
+            {
+                question: "哪个图形表示直线？",
+                options: [
+                    `<svg width="150" height="40" viewBox="0 0 150 40">
+                        <line x1="10" y1="20" x2="140" y2="20" stroke="#3498db" stroke-width="6"/>
+                        <polygon points="130,15 140,20 130,25" fill="#2980b9"/>
+                        <polygon points="20,15 10,20 20,25" fill="#2980b9"/>
+                    </svg>`,
+                    `<svg width="150" height="40" viewBox="0 0 150 40">
+                        <line x1="20" y1="20" x2="120" y2="20" stroke="#e74c3c" stroke-width="6"/>
+                        <circle cx="20" cy="20" r="5" fill="#c0392b"/>
+                        <circle cx="120" cy="20" r="5" fill="#c0392b"/>
+                    </svg>`,
+                    `<svg width="150" height="40" viewBox="0 0 150 40">
+                        <line x1="20" y1="20" x2="130" y2="20" stroke="#2ecc71" stroke-width="6"/>
+                        <circle cx="20" cy="20" r="5" fill="#27ae60"/>
+                        <polygon points="120,15 130,20 120,25" fill="#27ae60"/>
+                    </svg>`
+                ],
+                correct: 0
+            },
+            {
+                question: "射线有几个端点？",
+                options: ["0个", "1个", "2个"],
+                correct: 1
+            },
+            {
+                question: "生活中哪个例子最像射线？",
+                options: ["书本的边", "手电筒的光", "直尺的边缘"],
+                correct: 1
+            },
+            {
+                question: "下图表示的是什么？",
+                svg: `<svg width="200" height="60" viewBox="0 0 200 60">
+                    <line x1="30" y1="30" x2="170" y2="30" stroke="#2ecc71" stroke-width="6"/>
+                    <circle cx="30" cy="30" r="5" fill="#27ae60"/>
+                    <polygon points="160,25 170,30 160,35" fill="#27ae60"/>
+                </svg>`,
+                options: ["线段", "直线", "射线"],
+                correct: 2
+            }
+        ];
+
+        function showDetail(concept) {
+            // 隐藏所有详情
+            document.querySelectorAll('.concept-detail').forEach(detail => {
+                if (!detail.querySelector('.comparison-table')) {
+                    detail.classList.remove('active');
+                }
+            });
+            
+            // 显示选中的详情
+            const detail = document.getElementById(concept + '-detail');
+            if (detail) {
+                detail.classList.add('active');
+            }
+            
+            // 更新卡片状态
+            document.querySelectorAll('.concept-card').forEach(card => {
+                card.classList.remove('active');
+            });
+            event.currentTarget.classList.add('active');
+            
+            // 显示测验
+            if (concept) {
+                setTimeout(() => {
+                    document.getElementById('quiz-container').classList.add('active');
+                    loadQuestion();
+                }, 500);
+            }
+        }
+
+        function loadQuestion() {
+            if (currentQuestion >= questions.length) {
+                showCompletion();
+                return;
+            }
+            
+            const question = questions[currentQuestion];
+            document.getElementById('quiz-question').innerHTML = 
+                (question.svg ? question.svg + '<br>' : '') + question.question;
+            
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'quiz-option';
+                optionDiv.innerHTML = option;
+                optionDiv.onclick = () => selectOption(index);
+                optionsContainer.appendChild(optionDiv);
+            });
+            
+            // 重置反馈
+            document.getElementById('quiz-feedback').className = 'quiz-feedback';
+            document.getElementById('quiz-feedback').innerHTML = '';
+            document.getElementById('quiz-next').classList.remove('active');
+            
+            // 更新进度
+            updateProgress();
+        }
+
+        function selectOption(index) {
+            const options = document.querySelectorAll('.quiz-option');
+            const question = questions[currentQuestion];
+            
+            // 禁用所有选项
+            options.forEach(option => {
+                option.onclick = null;
+            });
+            
+            // 标记选中的选项
+            options[index].classList.add('selected');
+            
+            // 检查答案
+            const feedback = document.getElementById('quiz-feedback');
+            if (index === question.correct) {
+                options[index].classList.add('correct');
+                feedback.className = 'quiz-feedback correct';
+                feedback.innerHTML = '✅ 回答正确！太棒了！';
+                score++;
+            } else {
+                options[index].classList.add('incorrect');
+                options[question.correct].classList.add('correct');
+                feedback.className = 'quiz-feedback incorrect';
+                feedback.innerHTML = '❌ 再想想吧！正确答案是：' + question.options[question.correct];
+            }
+            
+            // 显示下一题按钮
+            document.getElementById('quiz-next').classList.add('active');
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            loadQuestion();
+        }
+
+        function updateProgress() {
+            const progress = (currentQuestion / questions.length) * 100;
+            document.getElementById('progress-bar').style.width = progress + '%';
+        }
+
+        function showCompletion() {
+            document.getElementById('quiz-container').style.display = 'none';
+            document.getElementById('completion-message').classList.add('active');
+            
+            // 根据得分显示星星
+            const stars = Math.ceil(score / questions.length * 3);
+            document.querySelector('.star-rating').innerHTML = '⭐'.repeat(stars);
+        }
+
+        function resetQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            document.getElementById('quiz-container').style.display = 'block';
+            document.getElementById('completion-message').classList.remove('active');
+            loadQuestion();
+        }
+    </script>
+</body>
+</html>

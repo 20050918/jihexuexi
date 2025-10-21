@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>六年级几何探险 - 圆的基本性质</title>
+    <style>
+        body{font-family:'Arial Rounded MT Bold','Microsoft YaHei',sans-serif;background-color:#f5f9ff;margin:0;padding:0}
+        header{background:linear-gradient(135deg,#6a11cb 0%,#2575fc 100%);color:white;padding:20px;text-align:center;position:fixed;width:100%;top:0;z-index:100}
+        .grade-selector{display:flex;justify-content:center;flex-wrap:wrap;padding:15px;background-color:#e3f2fd;position:fixed;width:100%;top:100px;z-index:99}
+        .grade-btn{margin:5px;padding:10px 15px;border:none;border-radius:20px;background-color:#4a6baf;color:white;cursor:pointer;transition:all .3s;text-decoration:none;display:inline-block}
+        .grade-btn:hover{background-color:#3a56a0}
+        .content-area{padding:180px 20px 20px;max-width:1200px;margin:0 auto}
+        .back-btn{display:inline-block;margin-top:20px;padding:10px 20px;background-color:#6a11cb;color:white;border-radius:20px;text-decoration:none;transition:all .3s}
+        .back-btn:hover{background-color:#2575fc}
+        .back-btn-container{text-align:center;margin-top:30px}
+        .activity-title{text-align:center;color:#2575fc;margin-bottom:30px;font-size:32px}
+        .activity-description{text-align:center;font-size:18px;color:#555;margin-bottom:40px;max-width:800px;margin-left:auto;margin-right:auto}
+        .progress-container{width:100%;height:10px;background-color:#e0e0e0;border-radius:5px;margin:20px 0}
+        .progress-bar{height:100%;background:linear-gradient(90deg,#6a11cb,#2575fc);border-radius:5px;width:0%;transition:width .5s}
+        .completion-message{text-align:center;margin-top:30px;padding:20px;background-color:#e8f5e9;border-radius:10px;display:none}
+        .completion-message.active{display:block;animation:bounce .5s}
+        .star-rating{font-size:40px;color:#ffc107;margin:15px 0}
+        @keyframes bounce{0%,20%,50%,80%,100%{transform:translateY(0)}40%{transform:translateY(-20px)}60%{transform:translateY(-10px)}}
+        /* ===== 六年级内容区专属 ===== */
+        .prop-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:30px;margin:30px 0}
+        .prop-card{background:#fff;border-radius:15px;padding:20px;text-align:center;cursor:pointer;transition:all .3s;border:3px solid transparent}
+        .prop-card:hover{transform:scale(1.05);box-shadow:0 5px 15px rgba(0,0,0,.1)}
+        .prop-card.active{border-color:#6a11cb;background-color:#e6e6ff}
+        .prop-icon{width:120px;height:120px;margin:0 auto 15px}
+        .prop-icon svg{width:100%;height:100%}
+        .prop-title{font-size:24px;font-weight:bold;margin-bottom:10px;color:#333}
+        .prop-desc{font-size:15px;color:#666;min-height:60px}
+        .detail-box{display:none;margin-top:30px;padding:20px;background-color:#f0f7ff;border-radius:10px;animation:fadeIn .5s}
+        .detail-box.active{display:block}
+        @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+        /* 互动演示 */
+        .interactive{margin:40px auto;max-width:500px;background:#fff;padding:30px;border-radius:20px;box-shadow:0 5px 20px rgba(0,0,0,.1)}
+        .ctrl-panel{display:flex;justify-content:center;gap:15px;margin-top:20px;flex-wrap:wrap}
+        .ctrl-btn{padding:10px 20px;background:#6a11cb;color:white;border:none;border-radius:20px;cursor:pointer;transition:all .3s;font-size:16px}
+        .ctrl-btn:hover{background:#2575fc;transform:scale(1.05)}
+        .value-row{text-align:center;margin-top:15px;font-size:16px;color:#555}
+        .pi-display{font-size:36px;color:#2575fc;text-align:center;margin:20px 0;font-family:'Courier New',monospace;letter-spacing:2px}
+
+        /* 测验 */
+        .quiz-container{margin-top:40px;padding:20px;background-color:#e8f5e9;border-radius:10px;display:none}
+        .quiz-container.active{display:block}
+        .quiz-question{font-size:20px;margin-bottom:20px;color:#2e7d32}
+        .quiz-options{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+        .quiz-option{padding:15px;background:white;border:2px solid #ddd;border-radius:10px;cursor:pointer;transition:all .3s;text-align:center}
+        .quiz-option:hover{border-color:#6a11cb}
+        .quiz-option.selected{background:#d1c4e9;border-color:#6a11cb}
+        .quiz-option.correct{background:#c8e6c9;border-color:#2e7d32}
+        .quiz-option.incorrect{background:#ffcdd2;border-color:#c62828}
+        .quiz-feedback{margin-top:20px;padding:15px;border-radius:8px;display:none}
+        .quiz-feedback.correct{background:#e8f5e9;color:#2e7d32;display:block}
+        .quiz-feedback.incorrect{background:#ffebee;color:#c62828;display:block}
+        .quiz-next{margin-top:20px;padding:10px 20px;background:#6a11cb;color:white;border:none;border-radius:20px;cursor:pointer;display:none}
+        .quiz-next.active{display:inline-block}
+        @media(max-width:768px){.quiz-options{grid-template-columns:1fr}}
+    </style>
+</head>
+<body>
+    <header>
+        <h1>六年级几何探险</h1>
+        <p>圆的基本性质</p>
+    </header>
+
+    <div class="grade-selector">
+        <a href="grade1.html" class="grade-btn">一年级</a>
+        <a href="grade2.html" class="grade-btn">二年级</a>
+        <a href="grade3.html" class="grade-btn">三年级</a>
+        <a href="grade4.html" class="grade-btn">四年级</a>
+        <a href="grade5.html" class="grade-btn">五年级</a>
+        <a href="grade6.html" class="grade-btn" style="background-color:#3a56a0">六年级</a>
+    </div>
+
+    <div class="content-area">
+        <h2 class="activity-title">圆的基本性质</h2>
+        <p class="activity-description">
+            点击卡片了解圆心、半径、直径与圆周率π；通过下方互动圆观察数据变化；完成小测验检验掌握情况！
+        </p>
+
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <!-- 四大概念卡片 -->
+        <div class="prop-grid">
+            <div class="prop-card" data-shape="center">
+                <div class="prop-icon">
+                    <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="#6a11cb" stroke-width="3"/><circle cx="50" cy="50" r="4" fill="#6a11cb"/><text x="50" y="55" text-anchor="middle" font-size="12" fill="#6a11cb">O</text></svg>
+                </div>
+                <div class="prop-title">圆心 (O)</div>
+                <div class="prop-desc">圆的中心点，到圆上任意一点距离相等</div>
+            </div>
+            <div class="prop-card" data-shape="radius">
+                <div class="prop-icon">
+                    <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="#6a11cb" stroke-width="2"/><circle cx="50" cy="50" r="3" fill="#6a11cb"/><line x1="50" y1="50" x2="90" y2="50" stroke="#2575fc" stroke-width="3"/><text x="70" y="46" font-size="12" fill="#2575fc">r</text></svg>
+                </div>
+                <div class="prop-title">半径 (r)</div>
+                <div class="prop-desc">圆心到圆上任意一点的线段</div>
+            </div>
+            <div class="prop-card" data-shape="diameter">
+                <div class="prop-icon">
+                    <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="#6a11cb" stroke-width="2"/><line x1="10" y1="50" x2="90" y2="50" stroke="#2575fc" stroke-width="3"/><text x="50" y="46" font-size="12" fill="#2575fc">d</text></svg>
+                </div>
+                <div class="prop-title">直径 (d)</div>
+                <div class="prop-desc">通过圆心、两端在圆上的线段</div>
+            </div>
+            <div class="prop-card" data-shape="pi">
+                <div class="prop-icon">
+                    <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="#6a11cb" stroke-width="2"/><path d="M50 10 A40 40 0 1 1 50 90" fill="none" stroke="#2575fc" stroke-width="3"/><text x="50" y="55" text-anchor="middle" font-size="14" fill="#6a11cb">π</text></svg>
+                </div>
+                <div class="prop-title">圆周率 (π)</div>
+                <div class="prop-desc">周长与直径的比值，≈3.14</div>
+            </div>
+        </div>
+
+        <!-- 详情区（与一年级逻辑一致） -->
+        <div class="detail-box" data-detail="center"><h3 style="color:#2575fc">圆心</h3><p>圆心决定圆的位置，通常用字母 O 表示。</p></div>
+        <div class="detail-box" data-detail="radius"><h3 style="color:#2575fc">半径</h3><p>半径决定圆的大小，同一圆的所有半径相等。</p></div>
+        <div class="detail-box" data-detail="diameter"><h3 style="color:#2575fc">直径</h3><p>直径是半径的2倍：d = 2r。</p></div>
+        <div class="detail-box" data-detail="pi"><h3 style="color:#2575fc">圆周率 π</h3><p>π ≈ 3.1415926...，常用 3.14 计算。</p></div>
+
+        <!-- π 展示 -->
+        <div class="pi-display">π ≈ 3.1415926535...</div>
+
+        <!-- 互动演示 -->
+        <div class="interactive">
+            <h3 style="text-align:center;color:#2575fc;margin-bottom:20px">互动圆</h3>
+            <svg viewBox="0 0 400 400" style="width:100%;max-width:350px;display:block;margin:0 auto">
+                <circle id="c" cx="200" cy="200" r="100" fill="none" stroke="#6a11cb" stroke-width="3"/>
+                <circle cx="200" cy="200" r="5" fill="#6a11cb"/>
+                <line id="r" x1="200" y1="200" x2="300" y2="200" stroke="#2575fc" stroke-width="3"/>
+                <text x="250" y="195" font-size="16" fill="#2575fc">r</text>
+            </svg>
+            <div class="ctrl-panel">
+                <button class="ctrl-btn" onclick="changeR(-10)">缩小半径</button>
+                <button class="ctrl-btn" onclick="changeR(10)">增大半径</button>
+                <button class="ctrl-btn" onclick="resetR()">重置</button>
+            </div>
+            <div class="value-row">
+                半径：<span id="rv">100</span>　|　直径：<span id="dv">200</span>　|　周长：<span id="cv">628.32</span>　|　面积：<span id="av">31416</span>
+            </div>
+        </div>
+
+        <!-- 测验 -->
+        <div class="quiz-container" id="quizBox">
+            <div class="quiz-question" id="qText">一个圆的半径是6 cm，它的直径是多少？</div>
+            <div class="quiz-options" id="qOpts"></div>
+            <div class="quiz-feedback" id="qFb"></div>
+            <button class="quiz-next" id="qNext" onclick="nextQ()">下一题</button>
+            <div class="progress-container"><div class="progress-bar" id="qProg"></div></div>
+        </div>
+
+        <!-- 完成 -->
+        <div class="completion-message" id="done">
+            <h3>太棒了！</h3>
+            <div class="star-rating">★★★★★</div>
+            <p>你已掌握圆的基本性质！</p>
+        </div>
+
+        <!-- 返回 -->
+        <div class="back-btn-container">
+            <a href="grade6.html" class="back-btn">返回六年级主页</a>
+            <a href="index.html" class="back-btn">返回首页</a>
+        </div>
+    </div>
+
+    <script>
+        /* ===== 卡片交互（与一年级相同）===== */
+        const cards=document.querySelectorAll('.prop-card'),boxes=document.querySelectorAll('.detail-box');
+        let viewed=new Set,currQ=0,score=0;
+        const qData=[
+            {q:'一个圆的半径是6 cm，它的直径是多少？',o:['6 cm','12 cm','18 cm','24 cm'],c:1},
+            {q:'圆周率 π 最接近的值是？',o:['3.12','3.14','3.16','3.2'],c:1},
+            {q:'圆的周长公式是？',o:['C=πr','C=2πr','C=πr²','C=2π'],c:1},
+            {q:'圆的面积公式是？',o:['S=πr','S=πr²','S=2πr','S=πd'],c:1},
+            {q:'直径与半径的关系是？',o:['d=r','d=2r','d=r/2','d=3r'],c:1}
+        ];
+        cards.forEach(card=>{
+            card.addEventListener('click',()=>{
+                const shape=card.dataset.shape;
+                viewed.add(shape);
+                cards.forEach(c=>c.classList.remove('active'));card.classList.add('active');
+                boxes.forEach(b=>b.classList.remove('active'));
+                document.querySelector(`.detail-box[data-detail="${shape}"]`).classList.add('active');
+                document.getElementById('progressBar').style.width=(viewed.size/4*100)+'%';
+                if(viewed.size===4) setTimeout(()=>document.getElementById('quizBox').classList.add('active'),500);
+            });
+        });
+
+        /* ===== 互动圆 ===== */
+        let rVal=100;
+        function changeR(d){rVal+=d;if(rVal<40)rVal=40;if(rVal>180)rVal=180;updateR();}
+        function resetR(){rVal=100;updateR();}
+        function updateR(){
+            const c=document.getElementById('c'),rl=document.getElementById('r');
+            c.setAttribute('r',rVal);rl.setAttribute('x2',200+rVal);
+            document.getElementById('rv').textContent=rVal;
+            document.getElementById('dv').textContent=rVal*2;
+            document.getElementById('cv').textContent=(2*Math.PI*rVal).toFixed(2);
+            document.getElementById('av').textContent=(Math.PI*rVal*rVal).toFixed(0);
+        }
+
+        /* ===== 测验 ===== */
+        function loadQ(){
+            const q=qData[currQ];
+            document.getElementById('qText').textContent=`问题 ${currQ+1}: ${q.q}`;
+            const opts=document.getElementById('qOpts');opts.innerHTML='';
+            q.o.forEach((o,i)=>{
+                const div=document.createElement('div');div.className='quiz-option';div.textContent=o;
+                div.onclick=()=>check(div,i===q.c);opts.appendChild(div);
+            });
+            document.getElementById('qFb').className='quiz-feedback';document.getElementById('qFb').style.display='none';
+            document.getElementById('qNext').classList.remove('active');
+            document.getElementById('qProg').style.width=(currQ+1)/qData.length*100+'%';
+        }
+        function check(el,corr){
+            document.querySelectorAll('.quiz-option').forEach(b=>b.style.pointerEvents='none');
+            el.classList.add('selected');
+            const fb=document.getElementById('qFb');
+            if(corr){el.classList.add('correct');fb.className='quiz-feedback correct';fb.textContent='✅ 正确！';score++;}
+            else{el.classList.add('incorrect');fb.className='quiz-feedback incorrect';fb.textContent='❌ 正确答案是: '+qData[currQ].o[qData[currQ].c];}
+            fb.style.display='block';document.getElementById('qNext').classList.add('active');
+        }
+        function nextQ(){
+            currQ++;if(currQ<qData.length)loadQ();else{document.getElementById('quizBox').style.display='none';document.getElementById('done').classList.add('active');}
+        }
+        loadQ();
+    </script>
+</body>
+</html>

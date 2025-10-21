@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数学几何探险家</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 全局样式 */
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #7209b7;
+            --light: #f5f9ff;
+            --dark: #2b2d42;
+            --success: #4cc9f0;
+            --warning: #f9c74f;
+            /* 年级颜色 - 用更直观的命名 */
+            --g1: #ff6b6b;
+            --g2: #4ecdc4;
+            --g3: #ffd166;
+            --g4: #06d6a0;
+            --g5: #118ab2;
+            --g6: #9a8c98;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Arial Rounded MT Bold', 'Microsoft YaHei', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            position: relative;
+            overflow-x: hidden;
+            /* 去掉默认边距 */
+            line-height: 1.5;
+        }
+
+        /* 几何背景装饰 */
+        .bg-geometry {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        .bg-geometry::before,
+        .bg-geometry::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+        }
+
+        .bg-geometry::before {
+            width: 300px;
+            height: 300px;
+            top: 10%;
+            right: 5%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        }
+
+        .bg-geometry::after {
+            width: 200px;
+            height: 200px;
+            bottom: 15%;
+            left: 5%;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--warning) 100%);
+        }
+
+        .bg-geometry .triangle {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            opacity: 0.7;
+        }
+
+        .bg-geometry .triangle:nth-child(1) {
+            border-width: 0 100px 173.2px 100px;
+            border-color: transparent transparent var(--success) transparent;
+            top: 20%;
+            left: 15%;
+            transform: rotate(25deg);
+        }
+
+        .bg-geometry .triangle:nth-child(2) {
+            border-width: 86.6px 50px 0 50px;
+            border-color: var(--warning) transparent transparent transparent;
+            bottom: 25%;
+            right: 20%;
+            transform: rotate(-15deg);
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        header p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        /* 年级选择器 - 简化了部分样式 */
+        .grade-selector {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 20px 15px;
+            background-color: white;
+            position: fixed;
+            width: 100%;
+            top: 120px;
+            z-index: 99;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .grade-btn {
+            margin: 8px;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(67, 97, 238, 0.3);
+        }
+
+        .grade-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(67, 97, 238, 0.4);
+        }
+
+        .grade-btn:active {
+            transform: translateY(1px);
+        }
+
+        .content-area {
+            padding: 220px 20px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .welcome-container {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            margin-bottom: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary), var(--secondary), var(--accent));
+        }
+
+        .welcome-container h2 {
+            color: var(--primary);
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .welcome-container p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #555;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* 指南卡片容器 */
+        .guide-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .guide-card {
+            background: linear-gradient(145deg, #ffffff, #f0f5ff);
+            border-radius: 16px;
+            padding: 0;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid rgba(67, 97, 238, 0.1);
+        }
+
+        .guide-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .guide-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            transform: scaleX(0);
+            transform-origin: bottom right;
+            transition: transform 0.4s ease;
+        }
+
+        .guide-card:hover::after {
+            transform: scaleX(1);
+            transform-origin: bottom left;
+        }
+
+        .card-header {
+            padding: 20px 20px 15px;
+            position: relative;
+        }
+
+        .grade-badge {
+            display: inline-block;
+            color: white;
+            font-weight: bold;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 8px rgba(247, 37, 133, 0.3);
+            margin-bottom: 10px;
+        }
+
+        .guide-image {
+            width: 100%;
+            height: 180px;
+            object-fit: contain;
+            padding: 10px;
+            transition: transform 0.4s ease;
+        }
+
+        .guide-card:hover .guide-image {
+            transform: scale(1.05);
+        }
+
+        .card-content {
+            padding: 20px;
+            flex-grow: 1;
+        }
+
+        .card-content h3 {
+            color: var(--primary);
+            margin-top: 0;
+            margin-bottom: 12px;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .card-content p {
+            color: #555;
+            line-height: 1.5;
+            margin-bottom: 0;
+        }
+
+        /* 年级特定颜色 - 用更简洁的写法 */
+        .g1 .grade-badge {
+            background: linear-gradient(to right, var(--g1), #ff8fa3);
+        }
+
+        .g2 .grade-badge {
+            background: linear-gradient(to right, var(--g2), #48cae4);
+        }
+
+        .g3 .grade-badge {
+            background: linear-gradient(to right, var(--g3), #ffb74d);
+        }
+
+        .g4 .grade-badge {
+            background: linear-gradient(to right, var(--g4), #06d6a0);
+        }
+
+        .g5 .grade-badge {
+            background: linear-gradient(to right, var(--g5), #118ab2);
+        }
+
+        .g6 .grade-badge {
+            background: linear-gradient(to right, var(--g6), #9a8c98);
+        }
+
+        /* AI助手样式 - 改进后的样式 */
+        .ai-assistant-toggle {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 900;
+        }
+
+        .ai-btn {
+            background: linear-gradient(135deg, #00f0ff 0%, #0066ff 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 20px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 240, 255, 0.5);
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .ai-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 240, 255, 0.7);
+        }
+
+        .ai-panel {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 380px;
+            max-width: 90vw;
+            background: #0f172a;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 240, 255, 0.2);
+            z-index: 1000;
+            display: none;
+            flex-direction: column;
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            overflow: hidden;
+        }
+
+        .ai-header {
+            padding: 15px 20px;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #00f0ff;
+            border-radius: 16px 16px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(0, 240, 255, 0.2);
+        }
+
+        .ai-header h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .ai-header h3::before {
+            content: '';
+            width: 10px;
+            height: 10px;
+            background-color: #00ff66;
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(0, 255, 102, 0.7);
+        }
+
+        .ai-close {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .ai-close:hover {
+            color: white;
+            transform: rotate(90deg);
+        }
+
+        .ai-conversation {
+            height: 400px;
+            overflow-y: auto;
+            padding: 20px;
+            flex-grow: 1;
+            background-color: #0f172a;
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(0, 240, 255, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(0, 102, 255, 0.1) 0%, transparent 20%);
+        }
+
+        .ai-message {
+            margin-bottom: 20px;
+            max-width: 85%;
+            display: flex;
+            gap: 10px;
+        }
+
+        .ai-user-message {
+            margin-left: auto;
+            flex-direction: row-reverse;
+        }
+
+        .ai-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00f0ff 0%, #0066ff 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.5);
+        }
+
+        .ai-user-avatar {
+            background: linear-gradient(135deg, #ff6b6b 0%, #f94144 100%);
+            box-shadow: 0 0 15px rgba(255, 107, 107, 0.5);
+        }
+
+        .ai-text {
+            padding: 12px 15px;
+            border-radius: 18px;
+            background: #1e293b;
+            color: #e2e8f0;
+            line-height: 1.6;
+            position: relative;
+        }
+
+        .ai-user-message .ai-text {
+            background: #334155;
+            color: #f8fafc;
+        }
+
+        .ai-text::before {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 0;
+            top: 12px;
+            left: -8px;
+            border-top: 8px solid transparent;
+            border-bottom: 8px solid transparent;
+            border-right: 8px solid #1e293b;
+        }
+
+        .ai-user-message .ai-text::before {
+            left: auto;
+            right: -8px;
+            border-right: none;
+            border-left: 8px solid #334155;
+        }
+
+        /* 改进的AI助手内容样式 */
+        .ai-formula {
+            background-color: rgba(0, 240, 255, 0.1);
+            border-left: 3px solid #00f0ff;
+            padding: 10px 15px;
+            margin: 10px 0;
+            border-radius: 0 8px 8px 0;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+        }
+
+        .ai-key-term {
+            color: #00f0ff;
+            font-weight: bold;
+            background-color: rgba(0, 240, 255, 0.1);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .ai-list {
+            padding-left: 20px;
+            margin: 10px 0;
+        }
+
+        .ai-list li {
+            margin-bottom: 5px;
+        }
+
+        .ai-example {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            padding: 10px 15px;
+            margin: 10px 0;
+            border-left: 3px solid #f9c74f;
+        }
+
+        .ai-example-title {
+            color: #f9c74f;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .ai-step {
+            margin-bottom: 15px;
+        }
+
+        .ai-step-title {
+            color: #00f0ff;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .ai-input-area {
+            padding: 15px 20px;
+            border-top: 1px solid rgba(0, 240, 255, 0.2);
+            display: flex;
+            gap: 10px;
+            background-color: #1e293b;
+        }
+
+        #aiInput {
+            flex-grow: 1;
+            padding: 12px 15px;
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            border-radius: 50px;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+            background-color: #0f172a;
+            color: white;
+        }
+
+        #aiInput:focus {
+            border-color: #00f0ff;
+            box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.2);
+        }
+
+        #sendAiMessage {
+            background: linear-gradient(135deg, #00f0ff 0%, #0066ff 100%);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 240, 255, 0.4);
+        }
+
+        #sendAiMessage:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0, 240, 255, 0.6);
+        }
+
+        /* 响应式调整 - 合并了一些重复设置 */
+        @media (max-width: 992px) {
+            .guide-container {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 20px 15px;
+            }
+
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            .grade-selector {
+                top: 104px;
+                padding: 15px 10px;
+            }
+
+            .content-area {
+                padding-top: 180px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .grade-selector {
+                justify-content: space-around;
+            }
+
+            .grade-btn {
+                width: calc(50% - 10px);
+                text-align: center;
+                margin: 5px;
+            }
+
+            .guide-container {
+                grid-template-columns: 1fr;
+            }
+
+            .ai-panel {
+                width: calc(100% - 40px);
+                bottom: 20px;
+                right: 20px;
+            }
+
+            .ai-conversation {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 几何背景元素 -->
+    <div class="bg-geometry">
+        <div class="triangle"></div>
+        <div class="triangle"></div>
+    </div>
+
+    <header>
+        <h1>数学几何探险家</h1>
+        <p>探索几何世界的奇妙旅程，从一年级到六年级！(人教版教材)</p>
+    </header>
+
+    <div class="grade-selector">
+        <a href="grade1.html" class="grade-btn">一年级探险</a>
+        <a href="grade2.html" class="grade-btn">二年级探险</a>
+        <a href="grade3.html" class="grade-btn">三年级探险</a>
+        <a href="grade4.html" class="grade-btn">四年级探险</a>
+        <a href="grade5.html" class="grade-btn">五年级探险</a>
+        <a href="grade6.html" class="grade-btn">六年级探险</a>
+    </div>
+
+    <!-- 首页内容 -->
+    <div class="content-area">
+        <div class="welcome-container">
+            <h2>欢迎来到数学几何探险家！</h2>
+            <p>请选择您的年级开始探险之旅，每个年级都有独特的几何知识和有趣的互动活动！在这里，您将通过游戏、挑战和实践发现几何的奇妙世界。</p>
+        </div>
+
+        <!-- AI助手悬浮入口 -->
+        <div class="ai-assistant-toggle">
+            <button id="aiAssistantBtn" class="ai-btn">
+                <i class="fas fa-robot"></i> 几何小助手
+            </button>
+        </div>
+
+        <!-- AI助手对话框 -->
+        <div id="aiAssistantPanel" class="ai-panel">
+            <div class="ai-header">
+                <h3><i class="fas fa-robot"></i> 几何小助手</h3>
+                <button id="closeAiPanel" class="ai-close"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="ai-conversation" id="aiConversation">
+                <div class="ai-message ai-welcome">
+                    <div class="ai-avatar"><i class="fas fa-robot"></i></div>
+                    <div class="ai-text">
+                        你好！我是几何小助手，有什么几何问题可以问我哦~ 你可以：
+                        <ul class="ai-list">
+                            <li>问我图形的性质，比如"长方形有什么特点？"</li>
+                            <li>问公式，比如"三角形面积怎么算？"</li>
+                            <li>描述你的难题，比如"怎么求梯形面积？"</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="ai-input-area">
+                <input type="text" id="aiInput" placeholder="请输入你的问题...">
+                <button id="sendAiMessage"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+
+        <!-- 个性化推荐区域 -->
+        <div class="welcome-container" id="activity-container" style="display: none;">
+            <h2 id="activity-title">为你推荐</h2>
+            <div class="guide-container" id="activity-content">
+                <!-- 推荐内容将通过JS动态生成 -->
+            </div>
+        </div>
+
+        <div class="guide-container">
+            <!-- 一年级卡片 -->
+            <a href="grade1.html" class="guide-card g1">
+                <div class="card-header">
+                    <span class="grade-badge">一年级</span>
+                    <h3>认识图形</h3>
+                </div>
+                <img src="images\grade1-preview.png" alt="一年级预览" class="guide-image">
+                <div class="card-content">
+                    <p>认识长方形、正方形、三角形、圆和平行四边形等基本平面图形，通过有趣的游戏和活动建立几何基础概念。</p>
+                </div>
+            </a>
+
+            <!-- 二年级卡片 -->
+            <a href="grade2.html" class="guide-card g2">
+                <div class="card-header">
+                    <span class="grade-badge">二年级</span>
+                    <h3>角度与对称</h3>
+                </div>
+                <img src="images\grade2-preview.png" alt="二年级预览" class="guide-image">
+                <div class="card-content">
+                    <p>学习直角、锐角、钝角，探索轴对称、平移和旋转现象，发现生活中无处不在的对称美。</p>
+                </div>
+            </a>
+
+            <!-- 三年级卡片 -->
+            <a href="grade3.html" class="guide-card g3">
+                <div class="card-header">
+                    <span class="grade-badge">三年级</span>
+                    <h3>周长与面积</h3>
+                </div>
+                <img src="images\grade3-preview.png" alt="三年级预览" class="guide-image">
+                <div class="card-content">
+                    <p>了解四边形特征，学习周长和面积的计算方法，解决实际生活中的测量问题。</p>
+                </div>
+            </a>
+
+            <!-- 四年级卡片 -->
+            <a href="grade4.html" class="guide-card g4">
+                <div class="card-header">
+                    <span class="grade-badge">四年级</span>
+                    <h3>线与角</h3>
+                </div>
+                <img src="images\grade4-preview.png" alt="四年级预览" class="guide-image">
+                <div class="card-content">
+                    <p>深入研究线段、直线、射线和各种角度的分类与测量，探索几何的精确世界。</p>
+                </div>
+            </a>
+
+            <!-- 五年级卡片 -->
+            <a href="grade5.html" class="guide-card g5">
+                <div class="card-header">
+                    <span class="grade-badge">五年级</span>
+                    <h3>多边形面积</h3>
+                </div>
+                <img src="images\grade5-preview.png" alt="五年级预览" class="guide-image">
+                <div class="card-content">
+                    <p>探索平行四边形、三角形、梯形和组合图形的面积计算，掌握更复杂的几何问题解决方法。</p>
+                </div>
+            </a>
+
+            <!-- 六年级卡片 -->
+            <a href="grade6.html" class="guide-card g6">
+                <div class="card-header">
+                    <span class="grade-badge">六年级</span>
+                    <h3>圆与坐标</h3>
+                </div>
+                <img src="images\grade6-preview.png" alt="六年级预览" class="guide-image">
+                <div class="card-content">
+                    <p>学习圆的特征、周长和面积计算，以及用方向和距离描述位置，为中学数学打下坚实基础。</p>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // 卡片延迟出现效果
+        document.addEventListener('DOMContentLoaded', function () {
+            const cards = document.querySelectorAll('.guide-card');
+
+            // 随机延迟，更像人工调整的效果
+            cards.forEach((card, index) => {
+                card.style.opacity = "0";
+                card.style.transform = "translateY(20px)";
+
+                // 增加一些随机变化，避免过于规律
+                const delay = 100 + (index * 100) + Math.floor(Math.random() * 100);
+                setTimeout(() => {
+                    card.style.transition = "opacity 0.5s ease, transform 0.5s ease";
+                    card.style.opacity = "1";
+                    card.style.transform = "translateY(0)";
+                }, delay);
+            });
+        });
+
+        // AI助手功能
+        document.addEventListener('DOMContentLoaded', function () {
+            const aiAssistantBtn = document.getElementById('aiAssistantBtn');
+            const aiAssistantPanel = document.getElementById('aiAssistantPanel');
+            const closeAiPanel = document.getElementById('closeAiPanel');
+            const aiInput = document.getElementById('aiInput');
+            const sendAiMessage = document.getElementById('sendAiMessage');
+            const aiConversation = document.getElementById('aiConversation');
+
+            // 打开AI助手面板
+            aiAssistantBtn.addEventListener('click', function () {
+                aiAssistantPanel.style.display = 'flex';
+                aiAssistantBtn.style.display = 'none';
+                aiInput.focus();
+            });
+
+            // 关闭AI助手面板
+            closeAiPanel.addEventListener('click', function () {
+                aiAssistantPanel.style.display = 'none';
+                aiAssistantBtn.style.display = 'flex';
+            });
+
+            // 发送消息
+            function sendMessage() {
+                const message = aiInput.value.trim();
+                if (!message) return;
+
+                // 添加用户消息到对话
+                addMessageToConversation(message, 'user');
+
+                // 清空输入框
+                aiInput.value = '';
+
+                // 生成AI回复
+                generateAiResponse(message);
+            }
+
+            // 点击发送按钮发送消息
+            sendAiMessage.addEventListener('click', sendMessage);
+
+            // 按Enter键发送消息
+            aiInput.addEventListener('keypress', function (e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+
+            // 添加消息到对话区域
+            function addMessageToConversation(text, sender) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `ai-message ${sender === 'user' ? 'ai-user-message' : ''}`;
+
+                const avatarDiv = document.createElement('div');
+                avatarDiv.className = `ai-avatar ${sender === 'user' ? 'ai-user-avatar' : ''}`;
+                avatarDiv.innerHTML = sender === 'user' ? '<i class="fas fa-user"></i>' : '<i class="fas fa-robot"></i>';
+
+                const textDiv = document.createElement('div');
+                textDiv.className = 'ai-text';
+                textDiv.textContent = text;
+
+                messageDiv.appendChild(avatarDiv);
+                messageDiv.appendChild(textDiv);
+
+                aiConversation.appendChild(messageDiv);
+
+                // 滚动到底部
+                aiConversation.scrollTop = aiConversation.scrollHeight;
+            }
+
+            // 格式化AI回复内容
+            function formatAiResponse(text) {
+                // 创建临时容器
+                const container = document.createElement('div');
+                
+                // 处理公式
+                text = text.replace(/(面积|周长|公式)[：:]\s*([^。，！？\n]+)/g, '<div class="ai-formula">$1：$2</div>');
+                
+                // 处理关键术语
+                text = text.replace(/(长方形|正方形|三角形|圆形|平行四边形|梯形|锐角|直角|钝角|轴对称|平移|旋转|周长|面积|半径|直径|圆心)/g, '<span class="ai-key-term">$1</span>');
+                
+                // 处理步骤
+                text = text.replace(/(第一步|第二步|第三步|第四步|第五步|首先|其次|然后|接着|最后)[：:]\s*([^。，！？\n]+)/g, '<div class="ai-step"><div class="ai-step-title">$1</div>$2</div>');
+                
+                // 处理示例
+                text = text.replace(/(例如|比如|举例|示例)[：:]\s*([^。，！？\n]+)/g, '<div class="ai-example"><div class="ai-example-title">$1</div>$2</div>');
+                
+                // 处理列表
+                text = text.replace(/(\d+\.\s[^\n]+)/g, '<li>$1</li>');
+                text = text.replace(/(<li>.*<\/li>)/s, '<ul class="ai-list">$1</ul>');
+                
+                container.innerHTML = text;
+                return container;
+            }
+
+            // 生成AI回复
+            function generateAiResponse(question) {
+                // 简单的加载状态
+                const loadingDiv = document.createElement('div');
+                loadingDiv.className = 'ai-message';
+                loadingDiv.innerHTML = `
+                    <div class="ai-avatar"><i class="fas fa-robot"></i></div>
+                    <div class="ai-text">思考中...</div>
+                `;
+                aiConversation.appendChild(loadingDiv);
+                aiConversation.scrollTop = aiConversation.scrollHeight;
+
+                // 模拟AI思考延迟 - 随机延迟，更自然
+                const delay = 800 + Math.floor(Math.random() * 700);
+                setTimeout(() => {
+                    // 移除加载状态
+                    aiConversation.removeChild(loadingDiv);
+
+                    // 几何知识库
+                    const geometryKnowledge = {
+                        grade5: {
+                            "平行四边形面积": "面积公式：平行四边形的面积=底×高。<br><br>推导方法：可以通过割补法把平行四边形变成一个长方形来推导这个公式！<br><br>例如：一个平行四边形的底是8cm，高是5cm，那么它的面积就是8×5=40cm²。",
+                            "三角形面积": "面积公式：三角形的面积=底×高÷2。<br><br>推导原理：两个完全一样的三角形可以拼成一个平行四边形，所以三角形的面积是平行四边形的一半。<br><br>例如：一个三角形的底是10cm，高是6cm，那么它的面积就是10×6÷2=30cm²。",
+                            "梯形面积": "面积公式：梯形的面积=(上底+下底)×高÷2。<br><br>推导原理：两个完全一样的梯形可以拼成一个平行四边形来推导。<br><br>例如：一个梯形的上底是4cm，下底是6cm，高是5cm，那么它的面积就是(4+6)×5÷2=25cm²。",
+                            "组合图形面积": "计算组合图形的面积，有两种常用方法：<br><br>第一步：分割法 - 把它分割成几个我们学过的简单图形（如长方形、正方形、三角形等），分别算出它们的面积，再相加。<br><br>第二步：补全法 - 用大图形面积减去缺少部分的面积。<br><br>例如：计算L形面积，可以用补全法：20×12 - 4×8 = 240 - 32 = 208 cm²。"
+                        },
+                        grade3: {
+                            "周长": "周长定义：封闭图形一周的长度就是它的周长。<br><br>计算公式：<br>长方形周长=(长+宽)×2<br>正方形周长=边长×4<br><br>例如：一个长方形的长是8cm，宽是5cm，那么它的周长就是(8+5)×2=26cm。",
+                            "面积": "面积定义：物体的表面或封闭图形的大小就是它们的面积。<br><br>计算公式：<br>长方形面积=长×宽<br>正方形面积=边长×边长<br><br>例如：一个正方形的边长是5cm，那么它的面积就是5×5=25cm²。",
+                            "四边形": "定义：由4条线段围成的封闭图形叫做四边形。<br><br>常见四边形：<br>1. 长方形 - 对边相等，四个角都是直角<br>2. 正方形 - 四条边都相等，四个角都是直角<br>3. 平行四边形 - 对边平行且相等<br>4. 梯形 - 只有一组对边平行"
+                        },
+                        grade2: {
+                            "直角": "定义：直角是90度的角。<br><br>特点：就像正方形的角一样。<br><br>判断方法：我们可以用三角尺上的直角来判断一个角是不是直角。",
+                            "锐角": "定义：锐角比直角小，小于90度。<br><br>特点：尖尖的，像屋顶的角。",
+                            "钝角": "定义：钝角比直角大，但比平角小，大于90度小于180度。<br><br>特点：像张开的剪刀角。",
+                            "轴对称": "定义：如果一个图形沿着一条直线对折后，直线两边的部分能够完全重合，这个图形就是轴对称图形，这条直线就是对称轴。<br><br>例子：蝴蝶、树叶、正方形、长方形都是轴对称图形。",
+                            "平移": "定义：平移是图形沿着某个方向移动，形状和大小都不变，只是位置变了。<br><br>例子：推动桌子、电梯上下移动、推拉窗户。",
+                            "旋转": "定义：旋转是图形绕着一个点转动，形状和大小不变，但方向变了。<br><br>例子：钟表指针转动、风车转动、旋转门。"
+                        },
+                        grade1: {
+                            "长方形": "特点：<br>1. 有4条边<br>2. 对边相等<br>3. 4个角都是直角<br><br>例子：课本、门的形状、黑板。",
+                            "正方形": "特点：<br>1. 有4条边<br>2. 4条边都相等<br>3. 4个角都是直角<br><br>例子：魔方的一个面、正方形的手帕、方糖。",
+                            "三角形": "特点：<br>1. 有3条边<br>2. 有3个角<br>3. 三个角加起来是180度<br><br>例子：三角尺、屋顶的形状、三明治。",
+                            "圆形": "特点：<br>1. 没有角<br>2. 是一条曲线围成的封闭图形<br>3. 圆心到边上任何一点的距离都相等<br><br>例子：硬币、盘子、车轮。",
+                            "平行四边形": "特点：<br>1. 有4条边<br>2. 对边平行且相等<br><br>例子：可以想象一下倾斜的长方形。"
+                        }
+                    };
+
+                    // 通用问题
+                    const generalQuestions = {
+                        "你好": "你好呀！我是几何小助手，有什么几何问题都可以问我哦~",
+                        "谢谢": "不客气！如果还有其他问题，随时叫我呀~",
+                        "再见": "再见啦！有问题随时来找我哦，祝你学习愉快！"
+                    };
+
+                    // 智能匹配答案
+                    let answer = "抱歉，这个问题我还不太清楚呢。你可以问我关于图形的特点、面积公式之类的问题哦，比如'长方形的面积怎么算？'";
+
+                    // 1. 先检查通用问题
+                    for (const [key, value] of Object.entries(generalQuestions)) {
+                        if (question.includes(key)) {
+                            answer = value;
+                            break;
+                        }
+                    }
+
+                    // 2. 如果还没有匹配，按年级从高到低检查（优先详细解释）
+                    if (answer === "抱歉，这个问题我还不太清楚呢。你可以问我关于图形的特点、面积公式之类的问题哦，比如'长方形的面积怎么算？'") {
+                        const grades = ["grade5", "grade3", "grade2", "grade1"]; // 高年级优先
+
+                        for (const grade of grades) {
+                            let matched = false;
+
+                            for (const [key, value] of Object.entries(geometryKnowledge[grade])) {
+                                // 改进匹配逻辑：检查关键词是否在问题中出现
+                                if (question.includes(key)) {
+                                    answer = value;
+                                    matched = true;
+                                    break;
+                                }
+                            }
+
+                            if (matched) break;
+                        }
+                    }
+
+                    // 3. 特殊处理：针对面积问题的精确匹配
+                    if (question.includes("面积") && !answer.includes("面积")) {
+                        if (question.includes("三角形")) {
+                            answer = geometryKnowledge.grade5["三角形面积"];
+                        } else if (question.includes("平行四边形")) {
+                            answer = geometryKnowledge.grade5["平行四边形面积"];
+                        } else if (question.includes("梯形")) {
+                            answer = geometryKnowledge.grade5["梯形面积"];
+                        } else if (question.includes("组合图形") || question.includes("复杂图形")) {
+                            answer = geometryKnowledge.grade5["组合图形面积"];
+                        }
+                    }
+
+                    // 4. 进一步优化：处理同义词和常见问法
+                    if (answer === "抱歉，这个问题我还不太清楚呢。你可以问我关于图形的特点、面积公式之类的问题哦，比如'长方形的面积怎么算？'") {
+                        const synonymMap = {
+                            "怎么求": "怎么算",
+                            "如何计算": "怎么算",
+                            "公式": "怎么算",
+                            "什么是": "",
+                            "啥是": "",
+                            "告诉我": ""
+                        };
+
+                        let processedQuestion = question;
+                        for (const [synonym, replacement] of Object.entries(synonymMap)) {
+                            processedQuestion = processedQuestion.replace(synonym, replacement);
+                        }
+
+                        // 重新用处理后的问题进行匹配
+                        const grades = ["grade5", "grade3", "grade2", "grade1"];
+                        for (const grade of grades) {
+                            let matched = false;
+
+                            for (const [key, value] of Object.entries(geometryKnowledge[grade])) {
+                                if (processedQuestion.includes(key)) {
+                                    answer = value;
+                                    matched = true;
+                                    break;
+                                }
+                            }
+
+                            if (matched) break;
+                        }
+                    }
+
+                    // 针对组合图形的特殊处理
+                    if (question.includes("L形面积") || question.includes("组合图形面积") || question.includes("20×12-4×8")) {
+                        answer = "计算L形这样的组合图形面积，有两种方法：<br><br>第一步：分割法 - 把L形分成一个长方形和一个正方形，分别计算面积再相加。<br><br>第二步：补全法 - 先把它看成一个大长方形，再减去缺少的小长方形面积。<br><br>例如：20×12 - 4×8 = 240 - 32 = 208 cm²，就是用的补全法哦！";
+                    }
+
+                    // 添加AI回复到对话
+                    const messageDiv = document.createElement('div');
+                    messageDiv.className = 'ai-message';
+
+                    const avatarDiv = document.createElement('div');
+                    avatarDiv.className = 'ai-avatar';
+                    avatarDiv.innerHTML = '<i class="fas fa-robot"></i>';
+
+                    const textDiv = document.createElement('div');
+                    textDiv.className = 'ai-text';
+                    
+                    // 使用格式化函数处理回答内容
+                    const formattedAnswer = formatAiResponse(answer);
+                    textDiv.appendChild(formattedAnswer);
+
+                    messageDiv.appendChild(avatarDiv);
+                    messageDiv.appendChild(textDiv);
+
+                    aiConversation.appendChild(messageDiv);
+                    aiConversation.scrollTop = aiConversation.scrollHeight;
+                }, delay);
+            }
+        });
+
+        // 个性化推荐功能
+        document.addEventListener('DOMContentLoaded', function () {
+            // 各年级推荐内容数据
+            const gradeContents = [
+                { grade: 1, title: "认识平面图形", desc: "认识圆形、长方形、正方形、三角形、平行四边形的特征", img: "images/grade1-activity1.png", link: "1activity1.html" },
+                { grade: 1, title: "图形拼搭游戏", desc: "加深对各种图形的理解", img: "images/grade1-activity2.png", link: "1activity2.html" },
+                { grade: 2, title: "直角大发现", desc: "探索锐角、直角、钝角", img: "images/grade2-activity1.png", link: "2activity1.html" },
+                { grade: 2, title: "对称活动", desc: "移动图案，理解轴对称原理", img: "images/grade2-activity2.png", link: "2activity2.html" },
+                { grade: 3, title: "图形周长计算", desc: "通过数格子计算周长并进行推导", img: "images/grade3-activity1.png", link: "3activity1.html" },
+                { grade: 3, title: "不规则图形面积估算", desc: "根据给出数据计算图形面积", img: "images/grade3-activity2.png", link: "3activity2.html" },
+                { grade: 4, title: "射线与直线辨析", desc: "认识并区分射线、直线和线段", img: "images/grade4-activity1.png", link: "4activity1.html" },
+                { grade: 4, title: "角度探索", desc: "探索各种角度关系", img: "images/grade4-activity2.png", link: "4activity2.html" },
+                { grade: 5, title: "平行四边形面积推导", desc: "用割补法理解平行四边形面积公式", img: "images/grade5-activity1.png", link: "5activity1.html" },
+                { grade: 5, title: "组合图形面积拆解", desc: "学习将复杂图形拆分为基本图形计算", img: "images/grade5-activity2.png", link: "5activity2.html" },
+                { grade: 6, title: "圆的半径与直径关系", desc: "发现圆的半径和直径的规律", img: "images/grade6-activity1.png", link: "6activity1.html" },
+                { grade: 6, title: "坐标定位游戏", desc: "点击坐标系中的点探索位置", img: "images/grade6-activity2.png", link: "6activity2.html" },
+                { grade: 6, title: "圆在坐标系之间的关系", desc: "通过滑动实现圆在坐标系上的改变", img: "images/grade6-activity3.png", link: "6activity3.html" }
+            ];
+
+            // 记录用户浏览行为
+            const gradeBtns = document.querySelectorAll('.grade-btn, .guide-card');
+            gradeBtns.forEach(btn => {
+                btn.addEventListener('click', function () {
+                    // 提取当前点击的年级
+                    let currentGrade = 0;
+                    const href = this.getAttribute('href') || '';
+
+                    // 简化判断逻辑
+                    for (let i = 1; i <= 6; i++) {
+                        if (href.includes(`grade${i}`)) {
+                            currentGrade = i;
+                            break;
+                        }
+                    }
+
+                    // 存储浏览历史
+                    if (currentGrade > 0) {
+                        let history = JSON.parse(localStorage.getItem('geoExplorerHistory')) || [];
+                        // 去重
+                        history = history.filter(g => g !== currentGrade);
+                        // 新增记录到最前
+                        history.unshift(currentGrade);
+                        // 限制最多3条
+                        if (history.length > 3) history.pop();
+                        localStorage.setItem('geoExplorerHistory', JSON.stringify(history));
+                    }
+                });
+            });
+
+            // 生成个性化推荐内容
+            function generateRecommendations() {
+                const history = JSON.parse(localStorage.getItem('geoExplorerHistory')) || [];
+                const activityContainer = document.getElementById('activity-container');
+                const activityContent = document.getElementById('activity-content');
+                const activityTitle = document.getElementById('activity-title');
+                let recommendations = [];
+
+                // 基于浏览历史推荐
+                if (history.length > 0) {
+                    const recentGrade = history[0];
+                    activityTitle.textContent = `你可能感兴趣的内容（${recentGrade}年级相关）`;
+
+                    // 筛选推荐内容
+                    const sameGrade = gradeContents.filter(c => c.grade === recentGrade);
+                    const adjacentGrade = gradeContents.filter(c =>
+                        c.grade === recentGrade - 1 || c.grade === recentGrade + 1
+                    );
+
+                    // 组合推荐内容
+                    recommendations = [...sameGrade.slice(0, 2), ...adjacentGrade.slice(0, 1)];
+                }
+                // 新用户推荐
+                else {
+                    activityTitle.textContent = "新用户推荐：从这里开始探险";
+                    recommendations = gradeContents.filter((c, index) => index % 2 === 0).slice(0, 3);
+                }
+
+                // 渲染推荐卡片
+                if (recommendations.length > 0) {
+                    activityContent.innerHTML = '';
+                    recommendations.forEach((item, index) => {
+                        const card = document.createElement('a');
+                        card.className = `guide-card g${item.grade}`;
+                        card.href = item.link;
+                        card.innerHTML = `
+                            <div class="card-header">
+                                <span class="grade-badge">${item.grade}年级</span>
+                                <h3>${item.title}</h3>
+                            </div>
+                            <img src="${item.img}" alt="${item.title}" class="guide-image">
+                            <div class="card-content">
+                                <p>${item.desc}</p>
+                            </div>
+                        `;
+
+                        // 延迟出现动画，增加随机效果
+                        card.style.opacity = "0";
+                        card.style.transform = "translateY(20px)";
+                        setTimeout(() => {
+                            card.style.transition = "opacity 0.5s ease, transform 0.5s ease";
+                            card.style.opacity = "1";
+                            card.style.transform = "translateY(0)";
+                        }, 100 + (index * 100) + Math.floor(Math.random() * 150));
+
+                        activityContent.appendChild(card);
+                    });
+                    activityContainer.style.display = "block";
+                }
+            }
+
+            // 页面加载时生成推荐
+            generateRecommendations();
+        });
+    </script>
+</body>
+
+</html>

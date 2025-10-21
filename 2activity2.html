@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>二年级几何探险 - 对称创造家</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: 'Comic Sans MS', 'Microsoft YaHei', sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      color: #333;
+      line-height: 1.6;
+      padding: 20px;
+      min-height: 100vh;
+    }
+    
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+    }
+    
+    header {
+      background: linear-gradient(135deg, #6A11CB 0%, #2575FC 100%);
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+    
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+    }
+    
+    .subtitle {
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+    
+    .grade-nav {
+      display: flex;
+      justify-content: center;
+      background: #e3f2fd;
+      padding: 10px;
+      flex-wrap: wrap;
+    }
+    
+    .grade-btn {
+      margin: 5px 10px;
+      padding: 8px 15px;
+      background: #4a6baf;
+      color: white;
+      border-radius: 20px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: all 0.3s;
+    }
+    
+    .grade-btn:hover {
+      background: #3a56a0;
+      transform: translateY(-2px);
+    }
+    
+    .current {
+      background: #3a56a0;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+    
+    .content {
+      padding: 20px;
+      text-align: center;
+    }
+    
+    .activity-title {
+      color: #2575fc;
+      font-size: 2rem;
+      margin: 15px 0;
+    }
+    
+    .activity-desc {
+      font-size: 1.1rem;
+      color: #555;
+      max-width: 800px;
+      margin: 0 auto 25px;
+    }
+    
+    .game-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+    
+    .symmetry-board {
+      width: 100%;
+      max-width: 600px;
+      height: 400px;
+      background: white;
+      border: 3px dashed #6A11CB;
+      border-radius: 15px;
+      position: relative;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+    
+    .axis {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 4px;
+      background: #FF6B6B;
+      transform: translateX(-50%);
+    }
+    
+    .axis-label {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #FF6B6B;
+      color: white;
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-weight: bold;
+    }
+    
+    .shape {
+      position: absolute;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #333;
+      font-weight: bold;
+      user-select: none;
+      transition: transform 0.3s;
+    }
+    
+    .shape:hover {
+      transform: scale(1.05);
+    }
+    
+    .shape.circle {
+      border-radius: 50%;
+      background: #4ECDC4;
+    }
+    
+    .shape.square {
+      background: #FFE66D;
+    }
+    
+    .shape.heart {
+      background: #FF6B6B;
+      clip-path: path("M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z");
+    }
+    
+    .shape.star {
+      background: #9b59b6;
+      clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    }
+    
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+    
+    .btn {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 30px;
+      background: #4a6baf;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .btn:hover {
+      background: #3a56a0;
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .shape-selector {
+      font-family: 'Ma Shan Zheng', serif;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin: 20px 0;
+    }
+    
+    .shape-option {
+      width: 70px;
+      height: 70px;
+      cursor: pointer;
+      border: 3px solid transparent;
+      border-radius: 15px;
+      transition: all 0.3s;
+    }
+    
+    .shape-option:hover {
+      transform: scale(1.1);
+    }
+    
+    .shape-option.selected {
+      border-color: #2575FC;
+      box-shadow: 0 0 15px rgba(37, 117, 252, 0.5);
+    }
+    
+    .feedback {
+      height: 70px;
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: #2575FC;
+      margin: 20px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #e3f2fd;
+      border-radius: 15px;
+      padding: 0 20px;
+    }
+    
+    .instructions {
+      background: #f9f9f9;
+      padding: 20px;
+      border-radius: 15px;
+      margin: 20px 0;
+      text-align: left;
+    }
+    
+    .instructions h3 {
+      color: #6A11CB;
+      margin-bottom: 10px;
+    }
+    
+    .instructions ol {
+      padding-left: 20px;
+    }
+    
+    .instructions li {
+      margin-bottom: 8px;
+    }
+    
+    .back-btn {
+      display: inline-block;
+      padding: 12px 25px;
+      background: #6A11CB;
+      color: white;
+      border-radius: 30px;
+      text-decoration: none;
+      margin: 20px 0;
+      transition: all 0.3s;
+    }
+    
+    .back-btn:hover {
+      background: #2575FC;
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    @media (max-width: 768px) {
+      .symmetry-board {
+        height: 300px;
+      }
+      
+      .shape-option {
+        width: 60px;
+        height: 60px;
+      }
+      
+      .btn {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>二年级几何探险</h1>
+      <p class="subtitle">活动2：对称创造家</p>
+    </header>
+    
+    <div class="content">
+      <h2 class="activity-title">对称创造家：发现对称之美</h2>
+      <p class="activity-desc">拖放形状到画板左侧，观察神奇的对称效果！找出对称轴并创建美丽的对称图形。</p>
+      
+      <div class="game-area">
+        <div class="symmetry-board" id="board">
+    
+          <!-- 形状会通过JavaScript添加 -->
+        </div>
+        
+        <div class="shape-selector">
+          <div class="shape-option circle selected" style="background: #4ECDC4;" onclick="selectShape('circle')">圆形</div>
+          <div class="shape-option square" style="background: #FFE66D;" onclick="selectShape('square')" >方形</div>
+          <div class="shape-option heart" style="background: #FF6B6B;" onclick="selectShape('heart')" >心形</div>
+          <div class="shape-option star" style="background: #9b59b6;" onclick="selectShape('star')" >星形</div>
+        </div>
+        
+        <div class="controls">
+          <button class="btn" onclick="addShape()"><span>➕</span> 添加形状</button>
+          <button class="btn" onclick="checkSymmetry()"><span>✅</span> 检查新添加的图形对性称</button>
+          <button class="btn" onclick="clearBoard()"><span>🗑️</span> 清除画板</button>
+          <button class="btn" onclick="addRandomShape()"><span>🎲</span> 随机形状</button>
+        </div>
+        
+        <div class="feedback" id="feedback">
+          点击"添加形状"按钮开始创建对称图形！
+        </div>
+      </div>
+      
+      <div class="instructions">
+        <h3>游戏指南：</h3>
+        <ol>
+          <li>选择一个你喜欢的形状（圆形、方形、心形或星形）</li>
+          <li>点击"添加形状"按钮在画板上添加形状</li>
+          <li>将形状拖到对称轴左侧，右侧会自动生成对称形状</li>
+          <li>尝试创建不同的对称图案</li>
+          <li>完成后点击"检查对称"验证你的创作</li>
+        </ol>
+      </div>
+      
+      <a href="grade2.html" class="back-btn">返回二年级主页</a>
+      <a href="index.html" class="back-btn">返回首页</a>
+    </div>
+  </div>
+
+  <script>
+    let selectedShape = 'circle';
+    let shapeCount = 0;
+    const board = document.getElementById('board');
+    const feedback = document.getElementById('feedback');
+    
+    // 选择形状类型
+    function selectShape(type) {
+      selectedShape = type;
+      document.querySelectorAll('.shape-option').forEach(opt => {
+        opt.classList.remove('selected');
+      });
+      document.querySelector(`.shape-option.${type}`).classList.add('selected');
+      feedback.textContent = `已选择${getShapeName(type)}，点击"添加形状"按钮添加到画板！`;
+    }
+    
+    // 获取形状中文名称
+    function getShapeName(type) {
+      switch(type) {
+        case 'circle': return '圆形';
+        case 'square': return '方形';
+        case 'heart': return '心形';
+        case 'star': return '星形';
+        default: return '形状';
+      }
+    }
+    
+    // 添加形状到画板
+    function addShape() {
+      shapeCount++;
+      
+      // 创建左侧形状
+      const shape = document.createElement('div');
+      shape.className = `shape ${selectedShape}`;
+      shape.id = `shape-${shapeCount}`;
+      
+      // 随机大小和位置
+      const size = 60 + Math.random() * 40;
+      const x = 100 + Math.random() * 150;
+      const y = 100 + Math.random() * 200;
+      
+      shape.style.width = `${size}px`;
+      shape.style.height = `${size}px`;
+      shape.style.left = `${x}px`;
+      shape.style.top = `${y}px`;
+      
+      // 添加拖动功能
+      shape.draggable = true;
+      shape.addEventListener('dragstart', dragStart);
+      shape.addEventListener('dragend', dragEnd);
+      
+      board.appendChild(shape);
+      
+      // 创建对称形状
+      createMirrorShape(shape, size, x, y);
+      
+      feedback.textContent = `已添加${getShapeName(selectedShape)}！尝试拖动它来观察对称效果。`;
+    }
+    
+    // 创建对称形状
+    function createMirrorShape(originalShape, size, x, y) {
+      const mirrorShape = document.createElement('div');
+      mirrorShape.className = `shape ${selectedShape}`;
+      mirrorShape.id = `mirror-${shapeCount}`;
+      mirrorShape.style.width = `${size}px`;
+      mirrorShape.style.height = `${size}px`;
+      
+      // 计算对称位置
+      const boardWidth = board.offsetWidth;
+      mirrorShape.style.left = `${boardWidth - x - size}px`;
+      mirrorShape.style.top = `${y}px`;
+      mirrorShape.style.opacity = '0.7';
+      
+      board.appendChild(mirrorShape);
+    }
+    
+    // 拖动开始
+    function dragStart(e) {
+      e.dataTransfer.setData('text/plain', e.target.id);
+      setTimeout(() => {
+        e.target.style.opacity = '0.5';
+      }, 0);
+    }
+    
+    // 拖动结束
+    function dragEnd(e) {
+      e.target.style.opacity = '1';
+      
+      // 更新对称形状位置
+      const id = e.target.id;
+      if (id.startsWith('shape-')) {
+        const mirrorId = id.replace('shape-', 'mirror-');
+        const mirrorShape = document.getElementById(mirrorId);
+        
+        if (mirrorShape) {
+          const rect = e.target.getBoundingClientRect();
+          const boardRect = board.getBoundingClientRect();
+          
+          const x = rect.left - boardRect.left;
+          const y = rect.top - boardRect.top;
+          
+          mirrorShape.style.left = `${boardRect.width - x - rect.width}px`;
+          mirrorShape.style.top = `${y}px`;
+        }
+      }
+    }
+    
+    // 添加随机形状
+    function addRandomShape() {
+      const shapes = ['circle', 'square', 'heart', 'star'];
+      const randomShape = shapes[Math.floor(Math.random() * shapes.length)];
+      selectShape(randomShape);
+      addShape();
+    }
+    
+    // 检查对称性
+    function checkSymmetry() {
+      const shapes = document.querySelectorAll('.shape:not([id^="mirror"])');
+      if (shapes.length > 0) {
+        feedback.textContent = "太棒了！你创建了一个对称图形！";
+        feedback.style.color = "#4CAF50";
+        
+        // 高亮对称轴
+        document.querySelector('.axis').style.background = "#4CAF50";
+        document.querySelector('.axis').style.boxShadow = "0 0 10px #4CAF50";
+      } else {
+        feedback.textContent = "画板上还没有形状，请先添加一些形状！";
+        feedback.style.color = "#2575FC";
+      }
+    }
+    
+    // 清除画板
+    function clearBoard() {
+      document.querySelectorAll('.shape').forEach(shape => {
+        shape.remove();
+      });
+      feedback.textContent = "画板已清除！开始创建新的对称图形吧。";
+      feedback.style.color = "#2575FC";
+      
+      // 重置对称轴样式
+      document.querySelector('.axis').style.background = "#FF6B6B";
+      document.querySelector('.axis').style.boxShadow = "none";
+    }
+    
+    // 初始化拖放功能
+    board.addEventListener('dragover', e => {
+      e.preventDefault();
+    });
+    
+    board.addEventListener('drop', e => {
+      e.preventDefault();
+      const id = e.dataTransfer.getData('text/plain');
+      const draggable = document.getElementById(id);
+      
+      if (draggable) {
+        const rect = board.getBoundingClientRect();
+        const x = e.clientX - rect.left - (draggable.offsetWidth / 2);
+        const y = e.clientY - rect.top - (draggable.offsetHeight / 2);
+        
+        // 确保形状不会超出画板边界
+        const maxX = rect.width - draggable.offsetWidth;
+        const maxY = rect.height - draggable.offsetHeight;
+        
+        draggable.style.left = `${Math.max(0, Math.min(x, maxX))}px`;
+        draggable.style.top = `${Math.max(0, Math.min(y, maxY))}px`;
+        
+        // 更新对称形状位置
+        if (id.startsWith('shape-')) {
+          const mirrorId = id.replace('shape-', 'mirror-');
+          const mirrorShape = document.getElementById(mirrorId);
+          
+          if (mirrorShape) {
+            mirrorShape.style.left = `${rect.width - x - draggable.offsetWidth}px`;
+            mirrorShape.style.top = `${y}px`;
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>四年级几何探险</title>
+
+  <style>
+  /* ====== 设计令牌 ====== */
+  :root{
+    --title: "Noto Sans SC","Microsoft YaHei",sans-serif;
+    --text: "LXGW WenKai","楷体",serif;
+    --purple: #6a11cb;
+    --blue: #2575fc;
+    --radius: 24px;
+    --shadow: 0 4px 12px #0001;
+    --shadowH: 0 8px 24px #0002;
+  }
+
+  /* ====== 通用 ====== */
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family: var(--text);
+    background: #f7f9ff;
+    color: #333;
+    line-height: 1.55;
+  }
+  img{max-width:100%;display:block}
+
+  /* ====== 头部 ====== */
+  header{
+    position: relative;
+    background: linear-gradient(135deg,var(--purple),var(--blue));
+    color: #fff;
+    padding: 30px 20px 50px;
+    text-align: center;
+    font-family: var(--title);
+    letter-spacing: 1px;
+    overflow: hidden;
+  }
+  header::after{ /* 波浪 */
+    content:"";
+    position: absolute;
+    left:0;bottom:-2px;width:100%;height:42px;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 42"><path d="M0,20 Q300,0 600,20 T1200,20 V42 H0Z" fill="%23f7f9ff"/></svg>') 0 0/1200px 42px;
+  }
+  header h1{font-size:2.2rem;text-shadow:0 2px 4px #0003}
+  header p{margin-top:6px;opacity:.9}
+
+  .grade-btn{
+    padding: 10px 20px;
+    border-radius: var(--radius);
+    background: #fff;
+    color: var(--purple);
+    font-family: var(--title);
+    font-size: .95rem;
+    text-decoration: none;
+    box-shadow: var(--shadow);
+    border: 2px solid transparent;
+    transition: .3s;
+  }
+  .grade-btn:hover{
+    transform: translateY(-3px);
+    box-shadow: var(--shadowH);
+    border-color: var(--blue);
+  }
+
+  /* ====== 内容 ====== */
+  .content-area{
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px 60px;
+  }
+  .grade-title{
+    font-family: var(--title);
+    font-size: 1.8rem;
+    font-weight: 700;
+    text-align: center;
+    color: var(--purple);
+    margin-bottom: 30px;
+  }
+ .activity-container{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, 280px);   /* 固定宽度 */
+  gap: 28px;
+  justify-content: center;                         /* 关键：居中 */
+  margin-top: 24px;
+}
+  .activity-card{
+    background: #fff;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform .3s, box-shadow .3s;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+  }
+  .activity-card:hover{
+    transform: translateY(-6px);
+    box-shadow: var(--shadowH);
+  }
+  .activity-image{
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-bottom: 4px solid var(--blue);
+  }
+  .activity-card h3{
+    font-family: var(--title);
+    font-size: 1.25rem;
+    margin: 16px 20px 8px;
+    color: var(--purple);
+  }
+  .activity-card p{
+    margin: 0 20px 20px;
+    color: #555;
+  }
+
+  /* ====== 返回 ====== */
+  .back-btn-container{
+    text-align: center;
+    margin-top: 50px;
+  }
+  .back-btn{
+    display: inline-block;
+    padding: 14px 32px;
+    border-radius: var(--radius);
+    background: linear-gradient(135deg,var(--purple),var(--blue));
+    color: #fff;
+    font-family: var(--title);
+    font-size: 1rem;
+    text-decoration: none;
+    box-shadow: var(--shadow);
+    transition: .3s;
+  }
+  .back-btn:hover{
+    transform: translateY(-3px);
+    box-shadow: var(--shadowH);
+  }
+
+  /* ====== 移动端 ====== */
+  @media (max-width: 768px){
+    .content-area{padding: 20px 16px 40px}
+    .grade-title{font-size: 1.5rem}
+  }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>四年级几何探险</h1>
+    <p>深入研究线段、直线、射线和各种角度</p>
+  </header>
+  
+  <main class="content-area">
+    <h2 class="grade-title">四年级：线与角</h2>
+
+    <div class="activity-container">
+      <a class="activity-card" href="4activity1.html">
+        <img loading="lazy" class="activity-image" src="images/grade4-activity1.png" alt="活动1：线条艺术家">
+        <h3>活动1：线条艺术家</h3>
+        <p>区分线段、直线和射线。</p>
+      </a>
+
+      <a class="activity-card" href="4activity2.html">
+        <img loading="lazy" class="activity-image" src="images/grade4-activity2.png" alt="活动2：角度测量专家">
+        <h3>活动2：角度测量专家</h3>
+        <p>探索不同角度的变化。</p>
+      </a>
+    </div>
+
+    <div class="back-btn-container">
+      <a class="back-btn" href="index.html">返回首页</a>
+    </div>
+  </main>
+</body>
+</html>

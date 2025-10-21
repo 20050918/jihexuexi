@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>六年级几何探险 - 圆的方程</title>
+    <style>
+        /* 全局样式 */
+        body {
+            font-family: 'Arial Rounded MT Bold', 'Microsoft YaHei', sans-serif;
+            background-color: #f5f9ff;
+            margin: 0;
+            padding: 0;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .grade-selector {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 15px;
+            background-color: #e3f2fd;
+            position: fixed;
+            width: 100%;
+            top: 100px;
+            z-index: 99;
+        }
+        
+        .grade-btn {
+            margin: 5px;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 20px;
+            background-color: #4a6baf;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .grade-btn:hover {
+            background-color: #3a56a0;
+        }
+        
+        .content-area {
+            padding: 180px 20px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .back-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #6a11cb;
+            color: white;
+            border-radius: 20px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background-color: #2575fc;
+        }
+
+        .back-btn-container {
+            width: 100%;
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        /* 活动3特定样式 */
+        .activity-title {
+            text-align: center;
+            color: #2575fc;
+            margin-bottom: 30px;
+            font-size: 32px;
+        }
+        
+        .activity-description {
+            text-align: center;
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .interactive-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .coordinate-system {
+            flex: 1;
+            min-width: 300px;
+            height: 400px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .controls {
+            flex: 1;
+            min-width: 300px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            padding: 20px;
+        }
+        
+        .control-group {
+            margin-bottom: 20px;
+        }
+        
+        .control-group h3 {
+            margin-top: 0;
+            color: #6a11cb;
+        }
+        
+        .slider-container {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .slider-container label {
+            width: 30px;
+            font-weight: bold;
+            color: #2575fc;
+        }
+        
+        .slider-container input[type="range"] {
+            flex: 1;
+            margin: 0 15px;
+        }
+        
+        .slider-container .value {
+            width: 40px;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .equation-display {
+            text-align: center;
+            font-size: 24px;
+            margin: 25px 0;
+            padding: 15px;
+            background-color: #f0f7ff;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .coordinate-plane {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+        
+        .axis {
+            position: absolute;
+            background-color: #ddd;
+        }
+        
+        .x-axis {
+            width: 100%;
+            height: 2px;
+            bottom: 50%;
+            left: 0;
+        }
+        
+        .y-axis {
+            width: 2px;
+            height: 100%;
+            left: 50%;
+            top: 0;
+        }
+        
+        .origin {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background-color: #333;
+            border-radius: 50%;
+            left: calc(50% - 4px);
+            bottom: calc(50% - 4px);
+        }
+        
+        .grid-line {
+            position: absolute;
+            background-color: rgba(0,0,0,0.1);
+        }
+        
+        .grid-x {
+            width: 100%;
+            height: 1px;
+        }
+        
+        .grid-y {
+            width: 1px;
+            height: 100%;
+        }
+        
+        .circle {
+            position: absolute;
+            border: 2px solid #ff5252;
+            border-radius: 50%;
+            transform: translate(-50%, 50%);
+            transition: all 0.5s ease;
+        }
+        
+        .center-point {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background-color: #ff5252;
+            border-radius: 50%;
+            transform: translate(-50%, 50%);
+            z-index: 10;
+        }
+        
+        .radius-line {
+            position: absolute;
+            background-color: #ff5252;
+            height: 2px;
+            transform-origin: 0 50%;
+            z-index: 5;
+        }
+        
+        .learning-content {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .learning-content h2 {
+            color: #2575fc;
+            margin-top: 0;
+        }
+        
+        .examples {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .example {
+            flex: 1;
+            min-width: 250px;
+            background-color: #f0f7ff;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        
+        .example h4 {
+            color: #6a11cb;
+            margin-top: 0;
+        }
+        
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .content-area {
+                padding-top: 160px;
+            }
+            
+            .grade-selector {
+                top: 80px;
+            }
+            
+            .coordinate-system {
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .activity-title {
+                font-size: 28px;
+            }
+            
+            .activity-description {
+                font-size: 16px;
+            }
+            
+            .coordinate-system {
+                height: 250px;
+            }
+            
+            .equation-display {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>六年级几何探险</h1>
+        <p>探索圆的方程与性质</p>
+    </header>
+    
+    <div class="grade-selector">
+        <a href="grade1.html" class="grade-btn">一年级</a>
+        <a href="grade2.html" class="grade-btn">二年级</a>
+        <a href="grade3.html" class="grade-btn">三年级</a>
+        <a href="grade4.html" class="grade-btn">四年级</a>
+        <a href="grade5.html" class="grade-btn">五年级</a>
+        <a href="grade6.html" class="grade-btn" style="background-color: #3a56a0;">六年级</a>
+    </div>
+
+    <div class="content-area">
+        <h2 class="activity-title">活动3：圆的方程探索</h2>
+        <p class="activity-description">探索圆的标准方程 (x-a)²+(y-b)²=r²，通过调整参数观察圆的位置和大小变化。</p>
+        
+        <div class="interactive-container">
+            <div class="coordinate-system">
+                <div class="coordinate-plane">
+                    <!-- 网格线和坐标轴将由JavaScript生成 -->
+                </div>
+            </div>
+            
+            <div class="controls">
+                <div class="control-group">
+                    <h3>圆心位置 (a, b)</h3>
+                    <div class="slider-container">
+                        <label>a:</label>
+                        <input type="range" id="a-slider" min="-5" max="5" value="0" step="1">
+                        <div class="value" id="a-value">0</div>
+                    </div>
+                    <div class="slider-container">
+                        <label>b:</label>
+                        <input type="range" id="b-slider" min="-5" max="5" value="0" step="1">
+                        <div class="value" id="b-value">0</div>
+                    </div>
+                </div>
+                
+                <div class="control-group">
+                    <h3>半径大小 (r)</h3>
+                    <div class="slider-container">
+                        <label>r:</label>
+                        <input type="range" id="r-slider" min="1" max="5" value="2" step="0.5">
+                        <div class="value" id="r-value">2</div>
+                    </div>
+                </div>
+                
+                <div class="equation-display" id="equation">
+                    (x-0)² + (y-0)² = 2²
+                </div>
+
+            </div>
+        </div>
+        
+        <div class="learning-content">
+            <h2>圆的方程知识</h2>
+            <p>圆的标准方程是 <strong>(x-a)² + (y-b)² = r²</strong>，其中：</p>
+            <ul>
+                <li><strong>(a, b)</strong> 是圆心的坐标</li>
+                <li><strong>r</strong> 是圆的半径</li>
+                <li>当圆心在原点(0,0)时，方程简化为 <strong>x² + y² = r²</strong></li>
+            </ul>
+            
+            <div class="examples">
+                <div class="example">
+                    <h4>示例 1</h4>
+                    <p>方程: (x-2)² + (y-1)² = 9</p>
+                    <p>圆心: (2, 1)</p>
+                    <p>半径: 3</p>
+                </div>
+                <div class="example">
+                    <h4>示例 2</h4>
+                    <p>方程: x² + y² = 16</p>
+                    <p>圆心: (0, 0)</p>
+                    <p>半径: 4</p>
+                </div>
+                <div class="example">
+                    <h4>示例 3</h4>
+                    <p>方程: (x+3)² + (y-2)² = 4</p>
+                    <p>圆心: (-3, 2)</p>
+                    <p>半径: 2</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="back-btn-container">
+            <a href="grade6.html" class="back-btn">返回六年级主页</a>
+            <a href="index.html" class="back-btn">返回首页</a>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 获取DOM元素
+            const coordinatePlane = document.querySelector('.coordinate-plane');
+            const aSlider = document.getElementById('a-slider');
+            const bSlider = document.getElementById('b-slider');
+            const rSlider = document.getElementById('r-slider');
+            const aValue = document.getElementById('a-value');
+            const bValue = document.getElementById('b-value');
+            const rValue = document.getElementById('r-value');
+            const equation = document.getElementById('equation');
+            const presetButtons = document.querySelectorAll('.preset');
+            
+            // 坐标系参数
+            const width = coordinatePlane.offsetWidth;
+            const height = coordinatePlane.offsetHeight;
+            const originX = width / 2;
+            const originY = height / 2;
+            const scale = 30; // 每个单位对应的像素数
+            
+            // 当前圆参数
+            let a = 0;
+            let b = 0;
+            let r = 2;
+            
+            // 创建网格和坐标轴
+            function createGrid() {
+                // 清除现有内容
+                coordinatePlane.innerHTML = '';
+                
+                // 添加网格线
+                for (let i = -10; i <= 10; i++) {
+                    // 垂直网格线
+                    const vLine = document.createElement('div');
+                    vLine.className = 'grid-line grid-y';
+                    vLine.style.left = `${originX + i * scale}px`;
+                    vLine.style.bottom = `0px`;
+                    coordinatePlane.appendChild(vLine);
+                    
+                    // 水平网格线
+                    const hLine = document.createElement('div');
+                    hLine.className = 'grid-line grid-x';
+                    hLine.style.left = `0px`;
+                    hLine.style.bottom = `${originY + i * scale}px`;
+                    coordinatePlane.appendChild(hLine);
+                }
+                
+                // 添加坐标轴
+                const xAxis = document.createElement('div');
+                xAxis.className = 'axis x-axis';
+                coordinatePlane.appendChild(xAxis);
+                
+                const yAxis = document.createElement('div');
+                yAxis.className = 'axis y-axis';
+                coordinatePlane.appendChild(yAxis);
+                
+                // 添加原点
+                const origin = document.createElement('div');
+                origin.className = 'origin';
+                coordinatePlane.appendChild(origin);
+                
+                // 添加坐标标签
+                for (let i = -5; i <= 5; i++) {
+                    if (i === 0) continue;
+                    
+                    // x轴标签
+                    const xLabel = document.createElement('div');
+                    xLabel.textContent = i;
+                    xLabel.style.position = 'absolute';
+                    xLabel.style.left = `${originX + i * scale}px`;
+                    xLabel.style.bottom = `${originY + 10}px`;
+                    xLabel.style.fontSize = '12px';
+                    xLabel.style.transform = 'translateX(-50%)';
+                    coordinatePlane.appendChild(xLabel);
+                    
+                    // y轴标签
+                    const yLabel = document.createElement('div');
+                    yLabel.textContent = i;
+                    yLabel.style.position = 'absolute';
+                    yLabel.style.left = `${originX - 10}px`;
+                    yLabel.style.bottom = `${originY - i * scale}px`;
+                    yLabel.style.fontSize = '12px';
+                    yLabel.style.transform = 'translateY(50%)';
+                    coordinatePlane.appendChild(yLabel);
+                }
+            }
+            
+            // 绘制圆
+            function drawCircle() {
+                // 移除现有的圆和元素
+                const existingCircle = document.querySelector('.circle');
+                const existingCenter = document.querySelector('.center-point');
+                const existingRadius = document.querySelector('.radius-line');
+                
+                if (existingCircle) existingCircle.remove();
+                if (existingCenter) existingCenter.remove();
+                if (existingRadius) existingRadius.remove();
+                
+                // 计算屏幕坐标
+                const centerX = originX + a * scale;
+                const centerY = originY - b * scale;
+                const radiusPx = r * scale;
+                
+                // 创建圆
+                const circle = document.createElement('div');
+                circle.className = 'circle';
+                circle.style.left = `${centerX}px`;
+                circle.style.bottom = `${centerY}px`;
+                circle.style.width = `${radiusPx * 2}px`;
+                circle.style.height = `${radiusPx * 2}px`;
+                coordinatePlane.appendChild(circle);
+                
+                // 创建圆心点
+                const centerPoint = document.createElement('div');
+                centerPoint.className = 'center-point';
+                centerPoint.style.left = `${centerX}px`;
+                centerPoint.style.bottom = `${centerY}px`;
+                coordinatePlane.appendChild(centerPoint);
+                
+                // 创建半径线
+                const radiusLine = document.createElement('div');
+                radiusLine.className = 'radius-line';
+                radiusLine.style.left = `${centerX}px`;
+                radiusLine.style.bottom = `${centerY}px`;
+                radiusLine.style.width = `${radiusPx}px`;
+                radiusLine.style.transform = `rotate(30deg)`;
+                coordinatePlane.appendChild(radiusLine);
+                
+                // 更新方程显示
+                updateEquation();
+            }
+            
+            // 更新方程显示
+            function updateEquation() {
+                let equationText = `(x${a >= 0 ? '-' : '+'}${Math.abs(a)})² + (y${b >= 0 ? '-' : '+'}${Math.abs(b)})² = ${r}²`;
+                if (a === 0 && b === 0) {
+                    equationText = `x² + y² = ${r}²`;
+                } else if (a === 0) {
+                    equationText = `x² + (y${b >= 0 ? '-' : '+'}${Math.abs(b)})² = ${r}²`;
+                } else if (b === 0) {
+                    equationText = `(x${a >= 0 ? '-' : '+'}${Math.abs(a)})² + y² = ${r}²`;
+                }
+                equation.textContent = equationText;
+            }
+            
+            // 初始化
+            createGrid();
+            drawCircle();
+            
+            // 事件监听器
+            aSlider.addEventListener('input', function() {
+                a = parseFloat(this.value);
+                aValue.textContent = a;
+                drawCircle();
+            });
+            
+            bSlider.addEventListener('input', function() {
+                b = parseFloat(this.value);
+                bValue.textContent = b;
+                drawCircle();
+            });
+            
+            rSlider.addEventListener('input', function() {
+                r = parseFloat(this.value);
+                rValue.textContent = r;
+                drawCircle();
+            });
+            
+            // 预设按钮
+            presetButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    a = parseFloat(this.dataset.a);
+                    b = parseFloat(this.dataset.b);
+                    r = parseFloat(this.dataset.r);
+                    
+                    aSlider.value = a;
+                    bSlider.value = b;
+                    rSlider.value = r;
+                    
+                    aValue.textContent = a;
+                    bValue.textContent = b;
+                    rValue.textContent = r;
+                    
+                    drawCircle();
+                });
+            });
+            
+            // 窗口调整大小时重绘
+            window.addEventListener('resize', function() {
+                // 重新计算坐标系参数
+                const newWidth = coordinatePlane.offsetWidth;
+                const newHeight = coordinatePlane.offsetHeight;
+                
+                if (newWidth !== width || newHeight !== height) {
+                    createGrid();
+                    drawCircle();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

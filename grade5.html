@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>五年级几何探险</title>
+    <!-- 引入图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* 全局样式 */
+        :root {
+            --primary-color: #6a11cb;
+            --secondary-color: #2575fc;
+            --accent-color: #ff7e5f;
+            --light-bg: #f5f9ff;
+            --card-bg: #ffffff;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --border-radius: 12px;
+            --shadow-sm: 0 4px 8px rgba(0,0,0,0.1);
+            --shadow-md: 0 6px 16px rgba(0,0,0,0.15);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Arial Rounded MT Bold', 'Microsoft YaHei', sans-serif;
+            background-color: var(--light-bg);
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(106, 17, 203, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 80% 70%, rgba(37, 117, 252, 0.05) 0%, transparent 20%);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 25px;
+            text-align: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        header p {
+            font-size: 1rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+     
+        .grade-btn {
+            margin: 5px 8px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 30px;
+            background-color: #e8f0fe;
+            color: var(--secondary-color);
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .grade-btn i {
+            margin-right: 6px;
+            font-size: 0.9rem;
+        }
+        
+        .grade-btn:hover {
+            background-color: #d7e3fc;
+            transform: translateY(-2px);
+        }
+
+        .grade-btn.active {
+            background-color: var(--secondary-color);
+            color: white;
+            box-shadow: 0 3px 8px rgba(37, 117, 252, 0.2);
+        }
+        
+        .content-area {
+            padding: 200px 20px 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .grade-title {
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 35px;
+            font-size: 1.7rem;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .grade-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-color), var(--secondary-color));
+            border-radius: 2px;
+        }
+        
+        /* 活动卡片样式 */
+        .activity-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        .activity-card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            position: relative;
+            overflow: hidden;
+            border-top: 4px solid var(--secondary-color);
+        }
+
+        .activity-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-color), var(--secondary-color));
+            transform: scaleX(0);
+            transition: var(--transition);
+        }
+        
+        .activity-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .activity-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .activity-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            transition: var(--transition);
+            box-shadow: 0 3px 6px rgba(0,0,0,0.08);
+        }
+
+        .activity-card:hover .activity-image {
+            transform: scale(1.03);
+        }
+        
+        .activity-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 12px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .activity-card h3 i {
+            margin-right: 10px;
+            color: var(--accent-color);
+        }
+        
+        .activity-card p {
+            color: var(--text-light);
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+        
+        .activity-card .guide {
+            background-color: #f8f9fa;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border-left: 3px solid var(--accent-color);
+            margin-top: 15px;
+        }
+
+        .activity-card .guide strong {
+            color: var(--primary-color);
+        }
+        
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 20px;
+            padding: 12px 25px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 30px;
+            text-decoration: none;
+            transition: var(--transition);
+            font-weight: 600;
+            box-shadow: 0 3px 8px rgba(106, 17, 203, 0.2);
+        }
+
+        .back-btn i {
+            margin-right: 8px;
+        }
+
+        .back-btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(37, 117, 252, 0.25);
+        }
+
+        .back-btn-container {
+            width: 100%;
+            text-align: center;
+            margin-top: 50px;
+        }
+        
+        /* 装饰元素 */
+        .decor-element {
+            position: fixed;
+            z-index: -1;
+            opacity: 0.03;
+        }
+
+        .decor-1 {
+            top: 20%;
+            left: 5%;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+        }
+
+        .decor-2 {
+            bottom: 10%;
+            right: 8%;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background-color: var(--secondary-color);
+        }
+
+        .decor-3 {
+            top: 40%;
+            right: 12%;
+            width: 100px;
+            height: 100px;
+            background-color: var(--accent-color);
+            transform: rotate(45deg);
+        }
+        
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .content-area {
+                padding-top: 180px;
+            }
+            
+            .grade-selector {
+                top: 95px;
+                padding: 12px;
+            }
+            
+            .activity-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            header h1 {
+                font-size: 1.5rem;
+            }
+
+            .grade-title {
+                font-size: 1.5rem;
+                margin-bottom: 25px;
+            }
+
+            .activity-image {
+                height: 180px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .grade-btn {
+                padding: 8px 15px;
+                font-size: 0.85rem;
+                margin: 4px;
+            }
+
+            .activity-card {
+                padding: 20px;
+            }
+
+            .content-area {
+                padding: 170px 15px 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 装饰元素 -->
+    <div class="decor-element decor-1"></div>
+    <div class="decor-element decor-2"></div>
+    <div class="decor-element decor-3"></div>
+
+    <header>
+        <h1>五年级几何探险</h1>
+        <p>探索平行四边形、三角形、梯形和组合图形的面积计算</p>
+    </header>
+    
+    <div class="content-area">
+        <h2 class="grade-title">五年级：多边形面积</h2>
+        
+        <div class="activity-container">
+            <a href="5activity1.html" class="activity-card">
+                <h3><i class="fa-solid fa-ruler-combined"></i> 活动1：图形分割探索</h3>
+                <p>通过趣味切割和图形重组，直观理解平行四边形、三角形和梯形的面积公式推导过程，让抽象公式变得看得见、摸得着！</p>
+                <div class="guide">
+                    <p><strong>指导：</strong>尝试用不同方式将多边形切割成已学过的基础图形，对比切割前后的面积关系，推导面积计算公式。</p>
+                </div>
+            </a>
+            
+            <a href="5activity2.html" class="activity-card">
+                <h3><i class="fa-solid fa-puzzle-piece"></i> 活动2：组合图形挑战</h3>
+                <p>化身几何小侦探，拆解生活中的复杂组合图形，运用多种方法计算面积，挑战层层升级的图形难题！</p>
+                <div class="guide">
+                    <p><strong>指导：</strong>灵活运用"分割法"或"添补法"，将组合图形转化为基础图形的和或差，再进行面积计算。</p>
+                </div>
+            </a>
+        </div>
+        
+        <div class="back-btn-container">
+            <a href="index.html" class="back-btn"> 返回首页</a>
+        </div>
+    </div>
+</body>

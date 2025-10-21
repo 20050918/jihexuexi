@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>二年级几何探险 - 活动1：角度探险家</title>
+  <style>
+    body{font-family:'Microsoft YaHei',sans-serif;background:#f5f9ff;margin:0;padding:0}
+    header{background:linear-gradient(135deg, #FF9A8B 0%, #FF6A88 100%);color:#fff;text-align:center;padding:18px;position:fixed;width:100%;top:0;z-index:100}
+    .grade-selector{display:flex;justify-content:center;flex-wrap:wrap;padding:12px;background:#ffece9;position:fixed;width:100%;top:68px;z-index:99}
+    .grade-btn{margin:4px 8px;padding:8px 16px;border:none;border-radius:20px;background:#FF7F50;color:#fff;cursor:pointer;transition:.3s}
+    .grade-btn:hover{background:#FF6347}
+    .content-area{padding:160px 20px 30px;max-width:900px;margin:0 auto;text-align:center}
+    .back-btn-container {
+    width: 100%;
+    text-align: center;
+    margin-top: 30px;
+    gap: 10px;
+    display: flex;
+    justify-content: center;
+}
+    .back-btn{display:inline-block;padding:10px 20px;background:#FF7F50;color:#fff;border-radius:20px;text-decoration:none;transition:.3s}
+    .back-btn:hover{background:#FF6347}
+    .activity-title{color:#FF6A88;font-size:32px;margin-bottom:10px}
+    .activity-desc{font-size:18px;color:#555;margin-bottom:30px}
+    
+    /* 角度分类器样式 */
+    .angle-classifier{position:relative;width:600px;height:400px;margin:0 auto 20px;background:#fff;border-radius:15px;box-shadow:0 4px 15px rgba(0,0,0,.1);overflow:hidden}
+    .angle-display{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:300px;height:200px;background:#ffece9;border-radius:10px}
+    .angle-arm{position:absolute;bottom:50%;left:50%;width:4px;height:120px;background:#FF7F50;transform-origin:bottom center;transition:transform 0.5s}
+    .angle-arm.base{transform:translateX(-50%) rotate(0deg);z-index:2}
+    .angle-arm.movable{transform:translateX(-50%) rotate(30deg);z-index:3;background:#FF6A88}
+    .angle-center{position:absolute;bottom:50%;left:50%;transform:translate(-50%,50%);width:20px;height:20px;background:#FF7F50;border-radius:50%;z-index:4}
+    
+    /* 角度类型指示器 */
+    .angle-types{display:flex;justify-content:center;gap:20px;margin:20px 0}
+    .angle-type{width:100px;padding:10px;border-radius:10px;text-align:center;cursor:pointer;transition:.3s}
+    .angle-type.acute{background:#a8e6cf;color:#333}
+    .angle-type.right{background:#4a6baf;color:#fff}
+    .angle-type.obtuse{background:#FF9A8B;color:#333}
+    .angle-type.selected{transform:scale(1.1);box-shadow:0 4px 8px rgba(0,0,0,.2)}
+    
+    /* 反馈区域 */
+    .feedback{height:60px;font-size:24px;font-weight:bold;color:#FF6A88;margin:15px 0}
+    
+    /* 控制按钮 */
+    .control-panel{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;margin-bottom:20px}
+    .control-btn{padding:12px 24px;border:none;border-radius:25px;background:#FF7F50;color:#fff;font-size:16px;cursor:pointer;transition:.3s}
+    .control-btn:hover{background:#FF6347}
+    
+    @media(max-width:768px){
+      .angle-classifier{width:100%;max-width:400px;height:300px}
+      .angle-display{width:250px;height:150px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>二年级几何探险</h1>
+    <p>活动1：角度探险家</p>
+  </header>
+  <div class="grade-selector">
+    <a href="grade1.html" class="grade-btn">一年级</a>
+    <a href="grade2.html" class="grade-btn" style="background:#FF6347">二年级</a>
+    <a href="grade3.html" class="grade-btn">三年级</a>
+    <a href="grade4.html" class="grade-btn">四年级</a>
+    <a href="grade5.html" class="grade-btn">五年级</a>
+    <a href="grade6.html" class="grade-btn">六年级</a>
+  </div>
+
+  <div class="content-area">
+    <h2 class="activity-title">角度探险家：识别直角、锐角和钝角</h2>
+    <p class="activity-desc">移动角度臂，观察角度变化，并选择正确的角度类型！</p>
+
+    <div class="angle-classifier">
+      <div class="angle-display">
+        <div class="angle-arm base"></div>
+        <div class="angle-arm movable" id="movable-arm"></div>
+        <div class="angle-center"></div>
+      </div>
+    </div>
+
+    <div class="angle-types">
+      <div class="angle-type acute" onclick="checkAngle('acute')">锐角</div>
+      <div class="angle-type right" onclick="checkAngle('right')">直角</div>
+      <div class="angle-type obtuse" onclick="checkAngle('obtuse')">钝角</div>
+    </div>
+
+    <div class="feedback" id="feedback">移动角度臂并选择角度类型！</div>
+
+    <div class="control-panel">
+      <button class="control-btn" onclick="rotateArm(-15)">↺ 减小角度</button>
+      <button class="control-btn" onclick="rotateArm(15)">↻ 增大角度</button>
+      <button class="control-btn" onclick="randomAngle()">🎲 随机角度</button>
+      <button class="control-btn" onclick="location.reload()">🔄 重置</button>
+    </div>
+
+    <div class="back-btn-container">
+      <a href="grade2.html" class="back-btn">返回二年级主页</a>
+      <a href="index.html" class="back-btn">返回首页</a>
+    </div>
+  </div>
+
+  <script>
+    let currentAngle = 30;
+    const movableArm = document.getElementById('movable-arm');
+    const feedback = document.getElementById('feedback');
+    
+    // 初始化角度
+    updateAngle();
+    
+    function rotateArm(degrees) {
+      currentAngle += degrees;
+      // 限制角度在0-180度之间
+      if (currentAngle < 0) currentAngle = 0;
+      if (currentAngle > 180) currentAngle = 180;
+      updateAngle();
+    }
+    
+    function updateAngle() {
+      movableArm.style.transform = `translateX(-50%) rotate(${currentAngle}deg)`;
+    }
+    
+    function randomAngle() {
+      // 生成0-180度之间的随机角度
+      currentAngle = Math.floor(Math.random() * 181);
+      updateAngle();
+      feedback.textContent = "移动角度臂并选择角度类型！";
+      resetAngleTypes();
+    }
+    
+    function checkAngle(type) {
+      resetAngleTypes();
+      
+      let correct = false;
+      let angleType = "";
+      
+      if (currentAngle < 90) {
+        angleType = "acute";
+      } else if (currentAngle === 90) {
+        angleType = "right";
+      } else {
+        angleType = "obtuse";
+      }
+      
+      if (type === angleType) {
+        correct = true;
+        document.querySelector(`.angle-type.${type}`).classList.add('selected');
+        feedback.textContent = "太棒了！回答正确！";
+        feedback.style.color = "#4CAF50";
+      } else {
+        document.querySelector(`.angle-type.${type}`).classList.add('selected');
+        feedback.textContent = `再试一次！这是一个${getAngleName(angleType)}`;
+        feedback.style.color = "#FF6A88";
+      }
+    }
+    
+    function getAngleName(type) {
+      switch(type) {
+        case "acute": return "锐角";
+        case "right": return "直角";
+        case "obtuse": return "钝角";
+        default: return "";
+      }
+    }
+    
+    function resetAngleTypes() {
+      document.querySelectorAll('.angle-type').forEach(el => {
+        el.classList.remove('selected');
+      });
+    }
+  </script>
+</body>
+</html>

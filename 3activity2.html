@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>三年级几何探险 - 活动2：面积探索</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* ====== 全局样式 ====== */
+    :root {
+      --primary: #6a11cb;
+      --secondary: #2575fc;
+      --accent: #4cc9f0;
+      --success: #4CAF50;
+      --warning: #FF9800;
+      --danger: #F44336;
+      --light: #f5f9ff;
+      --dark: #1a237e;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: 'Microsoft YaHei', sans-serif;
+      background: linear-gradient(135deg, #e6f7ff 0%, #f0e6ff 100%);
+      color: #333;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    
+    /* ====== 头部样式 ====== */
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      color: white;
+      text-align: center;
+      padding: 20px;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    header h1 {
+      font-size: 2.2rem;
+      margin-bottom: 5px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    }
+    
+    header p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+    
+    /* ====== 年级选择器 ====== */
+    .grade-selector {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      padding: 15px;
+      background: rgba(255, 255, 255, 0.95);
+      position: fixed;
+      width: 100%;
+      top: 90px;
+      z-index: 99;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+      backdrop-filter: blur(5px);
+    }
+    
+    .grade-btn {
+      margin: 5px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 25px;
+      background: linear-gradient(to right, #4a6baf, #6385c5);
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+      font-weight: bold;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+    }
+    
+    .grade-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    }
+    
+    .grade-btn.active {
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      box-shadow: 0 0 15px rgba(106, 17, 203, 0.4);
+    }
+    
+    /* ====== 内容区域 ====== */
+    .content-area {
+      padding: 180px 20px 40px;
+      max-width: 1000px;
+      margin: 0 auto;
+      animation: contentAppear 0.8s ease-out;
+    }
+    
+    @keyframes contentAppear {
+      from { 
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to { 
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .activity-title {
+      color: var(--dark);
+      font-size: 2.5rem;
+      text-align: center;
+      margin-bottom: 15px;
+      position: relative;
+      padding-bottom: 15px;
+    }
+    
+    .activity-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 4px;
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      border-radius: 2px;
+    }
+    
+    .activity-desc {
+      font-size: 1.2rem;
+      color: #555;
+      text-align: center;
+      margin-bottom: 40px;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    /* ====== 形状展示区 ====== */
+    .shape-container {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      margin: 40px 0;
+      gap: 20px;
+    }
+    
+    .shape-card {
+      width: 280px;
+      padding: 25px;
+      background: linear-gradient(145deg, #ffffff, #f5f5f5);
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      transition: all 0.4s;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .shape-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+    }
+    
+    .shape-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+    }
+    
+    .shape-card h3 {
+      font-size: 1.5rem;
+      color: var(--dark);
+      margin-bottom: 20px;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .shape-card h3 i {
+      margin-right: 10px;
+      color: var(--primary);
+    }
+    
+    .shape {
+      position: relative;
+      width: 200px;
+      height: 150px;
+      margin: 0 auto 20px;
+      background: rgba(168, 230, 207, 0.3);
+      border: 2px solid #2ecc71;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .square {
+      width: 150px;
+      height: 150px;
+    }
+    
+    .dim-label {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: bold;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+    
+    .shape-card p {
+      margin: 10px 0;
+      color: #555;
+      text-align: center;
+    }
+    
+    .formula {
+      font-weight: bold;
+      color: var(--primary);
+      font-size: 1.1rem;
+    }
+    
+    .result {
+      font-weight: bold;
+      color: var(--success);
+      font-size: 1.2rem;
+    }
+    
+    /* ====== 交互区域 ====== */
+    .interactive-area {
+      background: linear-gradient(145deg, #ffffff, #f5f5f5);
+      border-radius: 15px;
+      padding: 30px;
+      margin: 40px 0;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+    
+    .interactive-area::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(to right, var(--warning), var(--accent));
+    }
+    
+    .interactive-area h3 {
+      font-size: 1.6rem;
+      color: var(--dark);
+      margin-bottom: 25px;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .interactive-area h3 i {
+      margin-right: 10px;
+      color: var(--warning);
+    }
+    
+    #question-area {
+      margin-bottom: 20px;
+    }
+    
+    #question-text {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+      text-align: center;
+      color: #444;
+      font-weight: 500;
+    }
+    
+    .input-group {
+      margin: 20px 0;
+      text-align: center;
+    }
+    
+    .input-group label {
+      display: block;
+      margin-bottom: 10px;
+      font-weight: bold;
+      color: #444;
+      font-size: 1.1rem;
+    }
+    
+    .input-group input {
+      padding: 12px 15px;
+      border: 2px solid #ddd;
+      border-radius: 10px;
+      width: 150px;
+      text-align: center;
+      font-size: 1.1rem;
+      transition: all 0.3s;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05);
+    }
+    
+    .input-group input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(76, 201, 240, 0.2);
+      outline: none;
+    }
+    
+    .button-group {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+    
+    button {
+      padding: 12px 25px;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      font-weight: bold;
+      transition: all 0.3s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    }
+    
+    button i {
+      margin-right: 8px;
+    }
+    
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+    }
+    
+    button:active {
+      transform: translateY(0);
+    }
+    
+    #check-btn {
+      background: linear-gradient(to right, #2196F3, #21CBF3);
+    }
+    
+    #check-btn:hover {
+      background: linear-gradient(to right, #0b7dda, #00B0FF);
+    }
+    
+    #next-btn {
+      background: linear-gradient(to right, #FF9800, #FFB300);
+    }
+    
+    #next-btn:hover {
+      background: linear-gradient(to right, #e68a00, #FFA000);
+    }
+    
+    /* ====== 反馈区域 ====== */
+    .feedback {
+      min-height: 70px;
+      margin-top: 25px;
+      padding: 20px;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+    }
+    
+    .correct {
+      background: rgba(212, 237, 218, 0.8);
+      color: #155724;
+      border: 2px solid #c3e6cb;
+    }
+    
+    .incorrect {
+      background: rgba(248, 215, 218, 0.8);
+      color: #721c24;
+      border: 2px solid #f5c6cb;
+    }
+    
+    /* ====== 返回按钮 ====== */
+    .back-btn-container {
+      width: 100%;
+      text-align: center;
+      margin-top: 40px;
+    }
+    
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 30px;
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      color: white;
+      border-radius: 30px;
+      text-decoration: none;
+      transition: all 0.3s;
+      font-weight: bold;
+      box-shadow: 0 5px 15px rgba(106, 17, 203, 0.3);
+    }
+    
+    .back-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(106, 17, 203, 0.4);
+    }
+    
+    .back-btn i {
+      margin-right: 8px;
+    }
+    
+    /* ====== 响应式设计 ====== */
+    @media (max-width: 768px) {
+      header {
+        padding: 15px;
+      }
+      
+      header h1 {
+        font-size: 1.8rem;
+      }
+      
+      header p {
+        font-size: 1rem;
+      }
+      
+      .grade-selector {
+        top: 75px;
+        padding: 10px;
+      }
+      
+      .content-area {
+        padding: 160px 15px 30px;
+      }
+      
+      .activity-title {
+        font-size: 2rem;
+      }
+      
+      .activity-desc {
+        font-size: 1.1rem;
+      }
+      
+      .shape-card {
+        width: 100%;
+        max-width: 320px;
+      }
+      
+      .shape {
+        width: 180px;
+        height: 135px;
+      }
+      
+      .square {
+        width: 135px;
+        height: 135px;
+      }
+      
+      .button-group {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      button {
+        width: 100%;
+        max-width: 250px;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .grade-btn {
+        padding: 8px 15px;
+        font-size: 0.9rem;
+      }
+      
+      .activity-title {
+        font-size: 1.8rem;
+      }
+      
+      .interactive-area {
+        padding: 20px;
+      }
+      
+      #question-text {
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1><i class="fas fa-shapes"></i> 三年级几何探险</h1>
+    <p>活动2：长方形与正方形面积探索</p>
+  </header>
+  
+  <div class="content-area">
+    <h2 class="activity-title"><i class="fas fa-ruler-combined"></i> 长方形与正方形面积计算</h2>
+    <p class="activity-desc">学习如何计算长方形和正方形的面积，并通过互动练习巩固知识！</p>
+    
+    <!-- 形状展示区 -->
+    <div class="shape-container">
+      <div class="shape-card">
+        <h3><i class="fas fa-rectangle-wide"></i> 长方形</h3>
+        <div class="shape">
+          <div class="dim-label" style="top:-25px;left:70px;">长度: 8 cm</div>
+          <div class="dim-label" style="top:50px;right:-40px;transform:rotate(90deg);">宽度: 5 cm</div>
+        </div>
+        <p class="formula">长方形面积 = 长度 × 宽度</p>
+        <p class="result">8 × 5 = 40 cm²</p>
+      </div>
+      
+      <div class="shape-card">
+        <h3><i class="fas fa-square"></i> 正方形</h3>
+        <div class="shape square">
+          <div class="dim-label" style="top:-25px;left:50px;">边长: 6 cm</div>
+        </div>
+        <p class="formula">正方形面积 = 边长 × 边长</p>
+        <p class="result">6 × 6 = 36 cm²</p>
+      </div>
+    </div>
+    
+    <!-- 交互区域 -->
+    <div class="interactive-area">
+      <h3><i class="fas fa-puzzle-piece"></i> 来试试计算面积吧！</h3>
+      
+      <div id="question-area">
+        <p id="question-text">一个长方形的长度是 7 cm，宽度是 4 cm，它的面积是多少？</p>
+        
+        <div class="input-group">
+          <label for="answer-input">你的答案 (cm²):</label>
+          <input type="number" id="answer-input" min="0" placeholder="输入数字">
+        </div>
+        
+        <div class="button-group">
+          <button id="check-btn"><i class="fas fa-check-circle"></i> 检查答案</button>
+          <button id="next-btn" style="display:none;"><i class="fas fa-arrow-right"></i> 下一题</button>
+        </div>
+      </div>
+      
+      <div id="feedback" class="feedback"></div>
+    </div>
+    
+    <div class="back-btn-container">
+      <a href="grade3.html" class="back-btn">返回三年级主页</a>
+      <a href="index.html" class="back-btn">返回首页</a>
+    </div>
+  </div>
+
+  <script>
+    // 问题和答案数据
+    const questions = [
+      {
+        text: "一个长方形的长度是 7 cm，宽度是 4 cm，它的面积是多少？",
+        answer: 28,
+        hint: "记得使用公式：长度 × 宽度"
+      },
+      {
+        text: "一个正方形的边长是 5 cm，它的面积是多少？",
+        answer: 25,
+        hint: "正方形面积 = 边长 × 边长"
+      },
+      {
+        text: "一个长方形的长度是 9 cm，宽度是 3 cm，它的面积是多少？",
+        answer: 27,
+        hint: "长方形面积 = 长度 × 宽度"
+      },
+      {
+        text: "一个正方形的边长是 8 cm，它的面积是多少？",
+        answer: 64,
+        hint: "不要忘记是边长乘以边长哦！"
+      }
+    ];
+    
+    let currentQuestion = 0;
+    const answerInput = document.getElementById('answer-input');
+    const checkBtn = document.getElementById('check-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const feedbackEl = document.getElementById('feedback');
+    const questionText = document.getElementById('question-text');
+    
+    // 检查答案
+    checkBtn.addEventListener('click', function() {
+      const userAnswer = parseInt(answerInput.value);
+      const correctAnswer = questions[currentQuestion].answer;
+      
+      if (isNaN(userAnswer)) {
+        feedbackEl.textContent = "请输入一个数字作为答案！";
+        feedbackEl.className = "feedback incorrect";
+        return;
+      }
+      
+      if (userAnswer === correctAnswer) {
+        feedbackEl.innerHTML = "<i class='fas fa-check-circle'></i> 太棒了！答对了！<br>" + questions[currentQuestion].hint;
+        feedbackEl.className = "feedback correct";
+        checkBtn.style.display = 'none';
+        nextBtn.style.display = 'inline-flex';
+      } else {
+        feedbackEl.innerHTML = "<i class='fas fa-exclamation-circle'></i> 再试一次！提示: " + questions[currentQuestion].hint;
+        feedbackEl.className = "feedback incorrect";
+      }
+    });
+    
+    // 下一题
+    nextBtn.addEventListener('click', function() {
+      currentQuestion = (currentQuestion + 1) % questions.length;
+      questionText.textContent = questions[currentQuestion].text;
+      answerInput.value = '';
+      feedbackEl.textContent = '';
+      feedbackEl.className = 'feedback';
+      checkBtn.style.display = 'inline-flex';
+      nextBtn.style.display = 'none';
+      answerInput.focus();
+    });
+    
+    // 按回车键提交答案
+    answerInput.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        checkBtn.click();
+      }
+    });
+  </script>
+</body>
+</html>

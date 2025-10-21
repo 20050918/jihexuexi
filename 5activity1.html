@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>五年级几何探险 - 活动1：面积公式探索</title>
+  <style>
+    body{font-family:'Microsoft YaHei',sans-serif;background:#f5f9ff;margin:0;padding:0}
+    header{background:linear-gradient(135deg,#6a11cb 0%,#2575fc 100%);color:#fff;text-align:center;padding:18px;position:fixed;width:100%;top:0;z-index:100}
+    .grade-selector{display:flex;justify-content:center;flex-wrap:wrap;padding:12px;background:#e3f2fd;position:fixed;width:100%;top:68px;z-index:99}
+    .grade-btn{margin:4px 8px;padding:8px 16px;border:none;border-radius:20px;background:#4a6baf;color:#fff;cursor:pointer;transition:.3s}
+    .grade-btn:hover{background:#3a56a0}
+    .content-area{padding:160px 20px 30px;max-width:900px;margin:0 auto;text-align:center}
+    .back-btn-container{margin-top:30px}
+    .back-btn{display:inline-block;padding:10px 20px;background:#6a11cb;color:#fff;border-radius:20px;text-decoration:none;transition:.3s}
+    .back-btn:hover{background:#2575fc}
+    .activity-title{color:#2575fc;font-size:32px;margin-bottom:10px}
+    .activity-desc{font-size:18px;color:#555;margin-bottom:30px}
+    .cutting-board{position:relative;width:600px;height:400px;margin:0 auto 20px;background:#fff;border-radius:15px;box-shadow:0 4px 15px rgba(0,0,0,.1);overflow:hidden}
+    .trapezoid{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:200px;height:120px;background:#a8e6cf;clip-path:polygon(20% 0,80% 0,100% 100%,0 100%);transition:all 0.5s ease}
+    .cut-line{position:absolute;background:#e74c3c;height:3px;border-radius:2px;transform-origin:center;cursor:grab;transition:.3s}
+    .cut-line:hover{height:5px;background:#c0392b}
+    .control-panel{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;margin-bottom:20px}
+    .control-btn{padding:12px 24px;border:none;border-radius:25px;background:#4a6baf;color:#fff;font-size:16px;cursor:pointer;transition:.3s}
+    .control-btn:hover{background:#3a56a0}
+    .piece{position:absolute;width:120px;height:120px;background:#a8e6cf;border:2px solid #2ecc71;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;color:#333;opacity:0;transition:all 0.8s ease;transform-origin:center}
+    .formula-info{background:#e3f2fd;padding:15px;border-radius:12px;margin:20px auto;max-width:600px;box-shadow:0 2px 8px rgba(0,0,0,0.1);opacity:0;transform:translateY(20px);transition:all 0.8s ease}
+    .formula-info.show{opacity:1;transform:translateY(0)}
+    .formula-title{font-weight:bold;color:#2575fc;margin-bottom:8px}
+    .formula-text{color:#333}
+    @media(max-width:768px){.cutting-board{width:100%;max-width:400px;height:300px}}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>五年级几何探险</h1>
+    <p>活动1：面积公式探索</p>
+  </header>
+  <div class="grade-selector">
+    <a href="grade1.html" class="grade-btn">一年级</a>
+    <a href="grade2.html" class="grade-btn">二年级</a>
+    <a href="grade3.html" class="grade-btn">三年级</a>
+    <a href="grade4.html" class="grade-btn">四年级</a>
+    <a href="grade5.html" class="grade-btn" style="background:#3a56a0">五年级</a>
+    <a href="grade6.html" class="grade-btn">六年级</a>
+  </div>
+
+  <div class="content-area">
+    <h2 class="activity-title">通过切割与重组探索面积公式</h2>
+    <p class="activity-desc">旋转并执行切割，梯形会分成两块，纯探索无测验。</p>
+
+    <div class="cutting-board" id="cutting-board">
+      <div class="trapezoid" id="trapezoid"></div>
+      <div class="cut-line" id="cut-line" style="width:200px;top:50%;left:50%;transform:translate(-50%,-50%) rotate(0deg);"></div>
+      <!-- 切割后两片 -->
+      <div class="piece" id="piece1" style="top:50%;left:30%;">三角形</div>
+      <div class="piece" id="piece2" style="top:50%;left:70%;">四边形</div>
+    </div>
+
+    <div class="control-panel">
+      <button class="control-btn" onclick="rotateCut(-15)">↺ 旋转</button>
+      <button class="control-btn" onclick="rotateCut(15)">↻ 旋转</button>
+      <button class="control-btn" onclick="cutIt()">✂️ 切割</button>
+      <button class="control-btn" onclick="resetAll()">🔄 重置</button>
+    </div>
+
+    <div class="formula-info" id="formula-info">
+      <div class="formula-title">梯形面积公式探索</div>
+      <div class="formula-text" id="formula-text">
+        通过切割梯形，我们可以将其分解为更简单的图形（如三角形和矩形），从而更容易理解梯形面积公式：(上底 + 下底) × 高 ÷ 2
+      </div>
+    </div>
+
+    <div class="back-btn-container">
+      <a href="grade5.html" class="back-btn">返回五年级主页</a>
+      <a href="index.html" class="back-btn">返回首页</a>
+    </div>
+  </div>
+
+  <script>
+    let currentAngle = 0;
+    let isCut = false;
+    
+    function rotateCut(d) {
+      if (isCut) return;
+      currentAngle += d;
+      document.getElementById('cut-line').style.transform = `translate(-50%,-50%) rotate(${currentAngle}deg)`;
+    }
+    
+    function cutIt() {
+      if (isCut) return;
+      isCut = true;
+      
+      // 隐藏原始梯形和切割线
+      document.getElementById('trapezoid').style.opacity = 0;
+      document.getElementById('cut-line').style.opacity = 0;
+      
+      // 根据切割角度确定生成什么图形
+      let piece1 = document.getElementById('piece1');
+      let piece2 = document.getElementById('piece2');
+      
+      // 计算切割角度（标准化到0-360度）
+      let normalizedAngle = (currentAngle % 360 + 360) % 360;
+      
+      // 根据角度显示不同结果
+      if (normalizedAngle > 45 && normalizedAngle < 135) {
+        piece1.textContent = "小梯形";
+        piece2.textContent = "小梯形";
+      } else if (normalizedAngle > 225 && normalizedAngle < 315) {
+        piece1.textContent = "小梯形";
+        piece2.textContent = "小梯形";
+      }else if (normalizedAngle == 0 ) {
+        piece1.textContent = "小梯形";
+        piece2.textContent = "小梯形";
+      }else if (normalizedAngle == 45) {
+        piece1.textContent = "三角形";
+        piece2.textContent = "四边形";
+      }else if (normalizedAngle == 135) {
+        piece1.textContent = "三角形";
+        piece2.textContent = "四边形";
+      }else if (normalizedAngle == 225) {
+        piece1.textContent = "三角形";
+        piece2.textContent = "四边形";
+      } else if (normalizedAngle == 315) {
+        piece1.textContent = "三角形";
+        piece2.textContent = "四边形";
+      } else {
+        piece1.textContent = "四边形";
+        piece2.textContent = "四边形";
+      }
+      
+      // 显示切割后的图形
+      piece1.style.opacity = 1;
+      piece2.style.opacity = 1;
+      
+      // 添加动画效果
+      piece1.style.transform = 'translate(-50%, -50%) scale(1.2)';
+      piece2.style.transform = 'translate(-50%, -50%) scale(1.2)';
+      
+      setTimeout(() => {
+        piece1.style.transform = 'translate(-50%, -50%) scale(1)';
+        piece2.style.transform = 'translate(-50%, -50%) scale(1)';
+      }, 300);
+      
+      // 显示公式信息
+      document.getElementById('formula-info').classList.add('show');
+    }
+    
+    function resetAll() {
+      isCut = false;
+      currentAngle = 0;
+      
+      // 重置切割线
+      document.getElementById('cut-line').style.transform = `translate(-50%,-50%) rotate(0deg)`;
+      document.getElementById('cut-line').style.opacity = 1;
+      
+      // 重置梯形
+      document.getElementById('trapezoid').style.opacity = 1;
+      
+      // 隐藏切割后的图形
+      document.getElementById('piece1').style.opacity = 0;
+      document.getElementById('piece2').style.opacity = 0;
+      
+      // 隐藏公式信息
+      document.getElementById('formula-info').classList.remove('show');
+    }
+  </script>
+</body>
+</html>
